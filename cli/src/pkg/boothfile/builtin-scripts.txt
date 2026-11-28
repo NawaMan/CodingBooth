@@ -160,6 +160,7 @@ setup i3-default
 setup i3-gaps
 setup idea
 setup idea-import-project
+setup image-apt-snapshot
 setup inkscape
 setup java-code-extension
 setup java-jjava-nb-kernel
