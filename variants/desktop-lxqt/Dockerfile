@@ -17,6 +17,15 @@ LABEL com.codingbooth.desktop="x11"
 
 # Given user is root and /opt/codingbooth/setups is in PATH (from base image)
 
+# The apt snapshot every setup below installs from. It has to come before the
+# first RUN: an ARG reaches only the RUNs after it, so a setup above it installs
+# from Ubuntu's live archive and leaves packages newer than the snapshot, which
+# a booth's own `install apt` (pinned to that snapshot) then cannot match.
+ARG APT_SNAPSHOT=
+# Every apt-get below, in setups that call it directly too, resolves against
+# APT_SNAPSHOT; the last RUN lifts it (see image-apt-snapshot--setup.sh).
+RUN image-apt-snapshot--setup.sh pin
+
 ARG PYTHON_VERSION=3.12
 RUN python--setup.sh ${PYTHON_VERSION}
 
@@ -38,8 +47,6 @@ RUN viewmd-desktop-icon--setup.sh
 RUN python-nb-kernel--setup.sh
 RUN bash-nb-kernel--setup.sh
 
-ARG APT_SNAPSHOT=
-
 # This is so that some basic GTK would work. apt--install.sh (already on PATH
 # from the base image) applies APT_SNAPSHOT the same way every setup script does.
 RUN apt--install.sh      \
@@ -60,5 +67,8 @@ RUN lxqt-wallpaper--setup.sh
 
 # Clear the lock
 RUN rm -f /etc/.pwd.lock /etc/passwd.lock /etc/shadow.lock /etc/group.lock
+
+# Lift the build's apt pin: a booth built FROM this image pins itself, or not.
+RUN image-apt-snapshot--setup.sh unpin
 
 CMD ["start-lxqt-wrapped"]

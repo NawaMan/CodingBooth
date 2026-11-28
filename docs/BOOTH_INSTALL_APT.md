@@ -120,6 +120,19 @@ install `RUN` lines, so the script sees it. Verified end-to-end: generated Docke
   if `apt-get install` fails, prints the cause and `booth config --apt-snapshot <image's id>` /
   `--apt-snapshot today`. No claim is made when there is no pin (empty, or arm64) or the image
   predates the variable. Covered by `tests/setups/test--apt-install-older-snapshot.sh`.
+- **The catalog images hold only their own snapshot's packages.** `APT_SNAPSHOT` alone reached
+  only `apt--install.sh`, and only the RUNs after the Dockerfile's `ARG`; the many setups that call
+  `apt-get` directly (xfce, kde, firefox, vscode, …) installed from the live archive, so 0.83.0's
+  desktop-xfce held 16 packages newer than the snapshot it is labelled with, and a booth pinned to
+  that snapshot could not install a `-dev` package against them. Now each image stage declares
+  `ARG APT_SNAPSHOT=` before its first RUN, starts with `RUN image-apt-snapshot--setup.sh pin`
+  (writes `APT::Snapshot "<id>";` to `/etc/apt/apt.conf.d/50-cb-image-snapshot`, which every
+  `apt-get` obeys; PPAs stay live through base's `50-cb-snapshot-archive-only`), and ends with
+  `RUN image-apt-snapshot--setup.sh unpin`, so a booth built FROM the image is not frozen to a
+  snapshot it never asked for. Not pinned on arm64 (no snapshots there). `build/docker-build.sh`
+  refuses a Dockerfile that breaks that order (`apt_snapshot_dockerfile_check` in
+  `build/apt-snapshot--source.sh`). Covered by `tests/setups/test--apt-snapshot-source.sh`,
+  `tests/setups/test--image-apt-snapshot.sh` and `tests/tooling/test003-docker-build-snapshot-guard.sh`.
 - **`booth config` warns before the build** (`cmd/codingbooth/config_image_snapshot.go`). It
   names the image the booth will build FROM by the run's own rule — `<CB_PREBUILD_REPO or
   nawaman/codingbooth>:<variant>-<version>`, with the variant's aliases resolved

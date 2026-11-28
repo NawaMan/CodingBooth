@@ -331,9 +331,19 @@ BuildVariant() {
     no_cache_arg+=( --no-cache )
   fi
 
-  # Only variants that declare the ARG use it (base and the desktop variants
-  # with their own apt-get); passing --build-arg to one that doesn't just
-  # prints an unconsumed-arg warning for no benefit.
+  # Every RUN must come after the stage's `ARG APT_SNAPSHOT=`, the setups after
+  # `image-apt-snapshot--setup.sh pin`, and the last RUN must be its `unpin`, or
+  # a setup installs from the live archive and the image ends up newer than its
+  # own snapshot (see apt_snapshot_dockerfile_check). Refuse before building.
+  local snapshot_problems
+  snapshot_problems="$(apt_snapshot_dockerfile_check "${docker_file}")"
+  if [[ -n "${snapshot_problems}" ]]; then
+    echo "${snapshot_problems}" >&2
+    Die "${docker_file}: every setup must install from the pinned snapshot: ARG APT_SNAPSHOT= before the first RUN, RUN image-apt-snapshot--setup.sh pin before the first setup, and RUN image-apt-snapshot--setup.sh unpin as the last RUN."
+  fi
+
+  # Only a Dockerfile that declares the ARG gets it; passing --build-arg to one
+  # that doesn't (no RUN at all) just prints an unconsumed-arg warning.
   local snapshot_arg=()
   if grep -q '^ARG APT_SNAPSHOT' "${docker_file}"; then
     snapshot_arg+=( --build-arg "APT_SNAPSHOT=${APT_SNAPSHOT}" )

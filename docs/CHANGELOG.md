@@ -9,6 +9,19 @@ This file contains a list of changes for each released version.
   wrapper jumps from `0.17.0` to `1.0.0` to sit above every number the formula carried before
   (up to `0.83.0`). Nothing else changed in it. From here, `VERSION` in `booth` is bumped whenever
   the wrapper file changes.
+- **The catalog images install everything from their own apt snapshot.** Two gaps let setups
+  install from Ubuntu's live archive on the day an image was built. The variant Dockerfiles declared
+  `ARG APT_SNAPSHOT` after most of their setups (desktop-xfce 19 of them, desktop-kde and
+  desktop-lxqt 16, notebook and codeserver none at all). And many setups (xfce, kde, lxqt, firefox,
+  google-chrome, vscode, …) call `apt-get` themselves, which never reads `APT_SNAPSHOT`. The image
+  then held packages newer than the snapshot it is labelled with, and a booth on it that installs a
+  `-dev` package with a pinned `APT_SNAPSHOT` could not resolve it: on 0.83.0's desktop-xfce,
+  `libxi-dev` needed `libxi6 2:1.8.2-2` and the image had `2:1.8.2-2ubuntu0.26.04.1`. Now each image
+  build declares the ARG first and runs `image-apt-snapshot--setup.sh pin` before its setups, which
+  sets `APT::Snapshot` in apt's config so every `apt-get` is pinned, and `unpin` as its last step,
+  so a booth built from the image is not frozen to a snapshot it never asked for. `build/docker-build.sh`
+  refuses a Dockerfile that breaks either rule. A booth on a 0.83.0 (or older) image that hits this
+  can pin `APT_SNAPSHOT` to a time after that image was built.
 
 ## 0.83.0
 
