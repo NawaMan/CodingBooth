@@ -4,6 +4,12 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Wrapper `1.0.0` — the wrapper has its own version line.** The Homebrew formula `codingbooth`
+  installs only the wrapper and is now versioned by it, not by the CodingBooth release, so the
+  wrapper jumps from `0.17.0` to `1.0.0` to sit above every number the formula carried before
+  (up to `0.83.0`). Nothing else changed in it. From here, `VERSION` in `booth` is bumped whenever
+  the wrapper file changes.
+
 ## 0.83.0
 
 - **The release job's upload survives GitHub's secondary rate limit.** It uploaded all ~120 files
