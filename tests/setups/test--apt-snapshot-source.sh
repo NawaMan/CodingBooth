@@ -106,4 +106,38 @@ out="$(cp "$REPO_ROOT/apt-snapshot.txt" "$WORK/pin" && resolve "$(cat "$WORK/pin
 check "the committed apt-snapshot.txt is a valid pin" \
     "$([[ "$out" == 0\|*\|apt-snapshot.txt ]] && echo true || echo false)" "$out"
 
+# --- apt_snapshot_dockerfile_check: no RUN before its stage's ARG APT_SNAPSHOT ---
+
+# dfcheck <Dockerfile-content>: prints what the check reports (empty = clean).
+dfcheck() {
+    printf '%s\n' "$1" > "$WORK/Dockerfile"
+    ( source "$SOURCE"; apt_snapshot_dockerfile_check "$WORK/Dockerfile" )
+}
+
+out="$(dfcheck $'FROM x\nARG APT_SNAPSHOT=\nRUN a.sh\nRUN b.sh')"
+check "ARG before every RUN passes" "$([[ -z "$out" ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck $'FROM x\nRUN a.sh\nRUN b.sh\nARG APT_SNAPSHOT=\nRUN c.sh')"
+check "each RUN above the ARG is named by line (0.83.0's desktop images)" \
+    "$([[ "$out" == *"Dockerfile:2: RUN before ARG APT_SNAPSHOT="* && "$out" == *"Dockerfile:3: RUN before"* && "$out" != *":5:"* ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck $'FROM x\nARG PYTHON_VERSION=3.12\nRUN python--setup.sh')"
+check "a Dockerfile with RUN and no ARG APT_SNAPSHOT at all fails" \
+    "$([[ "$out" == *"Dockerfile:3: RUN before"* ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck $'ARG APT_SNAPSHOT=\nFROM x\nRUN a.sh')"
+check "an ARG before FROM does not count: it does not reach the stage's RUNs" \
+    "$([[ "$out" == *"Dockerfile:3: RUN before"* ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck $'FROM x AS one\nARG APT_SNAPSHOT=\nRUN a.sh\nFROM one AS two\nRUN b.sh')"
+check "each stage needs its own ARG" \
+    "$([[ "$out" == *"Dockerfile:5: RUN before"* && "$out" != *":3:"* ]] && echo true || echo false)" "$out"
+
+# Every shipped variant must pass, so no catalog image installs from the live archive.
+for df in "$REPO_ROOT"/variants/*/Dockerfile; do
+    out="$( source "$SOURCE"; apt_snapshot_dockerfile_check "$df" )"
+    check "variants/$(basename "$(dirname "$df")")/Dockerfile: no RUN before ARG APT_SNAPSHOT" \
+        "$([[ -z "$out" ]] && echo true || echo false)" "$out"
+done
+
 $ALL_PASSED

@@ -4,6 +4,12 @@ FROM nawaman/codingbooth:base-${BOOTH_VERSION_TAG}
 
 # Given user is root and /opt/codingbooth/setups is in PATH (from base image)
 
+# The apt snapshot every setup below installs from. It has to come before the
+# first RUN: an ARG reaches only the RUNs after it, so a setup above it installs
+# from Ubuntu's live archive and leaves packages newer than the snapshot, which
+# a booth's own `install apt` (pinned to that snapshot) then cannot match.
+ARG APT_SNAPSHOT=
+
 ARG PYTHON_VERSION=3.12
 RUN python--setup.sh ${PYTHON_VERSION}
 

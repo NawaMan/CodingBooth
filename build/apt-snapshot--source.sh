@@ -104,3 +104,20 @@ resolve_apt_snapshot() {
     return 1
   fi
 }
+
+# apt_snapshot_dockerfile_check <Dockerfile>: prints one line for each RUN that
+# comes before its stage's `ARG APT_SNAPSHOT`, or nothing when there is none.
+# An ARG reaches only the RUNs after it in the same stage, so a setup above it
+# installs from Ubuntu's live archive: the image then holds packages newer than
+# its own snapshot, and a booth's `install apt`, pinned to that snapshot, cannot
+# match them (0.83.0's desktop images: libxi-dev wanted libxi6 2:1.8.2-2, the
+# image had 2:1.8.2-2ubuntu0.26.04.1). A stage with no RUN needs no ARG.
+apt_snapshot_dockerfile_check() {
+  awk -v f="$1" '
+    /^[[:space:]]*FROM[[:space:]]/              { declared = 0; next }
+    /^[[:space:]]*ARG[[:space:]]+APT_SNAPSHOT/  { declared = 1; next }
+    /^[[:space:]]*RUN[[:space:]]/ && !declared  {
+      printf "%s:%d: RUN before ARG APT_SNAPSHOT=\n", f, NR
+    }
+  ' "$1"
+}

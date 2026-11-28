@@ -17,6 +17,12 @@ LABEL com.codingbooth.desktop="x11"
 
 # Given user is root and /opt/codingbooth/setups is in PATH (from base image)
 
+# The apt snapshot every setup below installs from. It has to come before the
+# first RUN: an ARG reaches only the RUNs after it, so a setup above it installs
+# from Ubuntu's live archive and leaves packages newer than the snapshot, which
+# a booth's own `install apt` (pinned to that snapshot) then cannot match.
+ARG APT_SNAPSHOT=
+
 RUN xfce--setup.sh
 # Modern look. The packs only install; xfce-theme--setup.sh then picks the
 # defaults (Greybird-dark apps and windows, Reversal-dark icons, Gruppled White
@@ -44,8 +50,6 @@ RUN booth-desktop-actions--setup.sh
 RUN viewmd-desktop-icon--setup.sh
 RUN python-nb-kernel--setup.sh
 RUN bash-nb-kernel--setup.sh
-
-ARG APT_SNAPSHOT=
 
 # This is so that some basic GTK would work. apt--install.sh (already on PATH
 # from the base image) applies APT_SNAPSHOT the same way every setup script does.
