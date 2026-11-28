@@ -1,6 +1,6 @@
 # CodingBooth
 
-**Current Version:** v0.84.0
+**Current Version:** v0.85.0--rc1
 
 ![Works On My Machine](docs/Works-On-My-Machine-small.png)
 
