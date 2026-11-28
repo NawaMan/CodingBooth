@@ -105,19 +105,39 @@ resolve_apt_snapshot() {
   fi
 }
 
-# apt_snapshot_dockerfile_check <Dockerfile>: prints one line for each RUN that
-# comes before its stage's `ARG APT_SNAPSHOT`, or nothing when there is none.
-# An ARG reaches only the RUNs after it in the same stage, so a setup above it
-# installs from Ubuntu's live archive: the image then holds packages newer than
-# its own snapshot, and a booth's `install apt`, pinned to that snapshot, cannot
-# match them (0.83.0's desktop images: libxi-dev wanted libxi6 2:1.8.2-2, the
-# image had 2:1.8.2-2ubuntu0.26.04.1). A stage with no RUN needs no ARG.
+# apt_snapshot_dockerfile_check <Dockerfile>: prints one line per problem, or
+# nothing when the Dockerfile keeps every setup on the image's snapshot. In each
+# stage (a FROM starts one):
+#   - every RUN comes after `ARG APT_SNAPSHOT`: an ARG reaches only the RUNs after
+#     it, so a setup above it installs from Ubuntu's live archive;
+#   - every RUN of a setup (`*--setup.sh`, `apt--install.sh`) comes after
+#     `RUN image-apt-snapshot--setup.sh pin`: many setups call apt-get themselves,
+#     which ignores APT_SNAPSHOT unless apt's config pins it;
+#   - the last RUN is `RUN image-apt-snapshot--setup.sh unpin`, so a booth built
+#     FROM the image is not frozen to a snapshot it never asked for.
+# Without these, 0.83.0's desktop-xfce held packages newer than its own snapshot,
+# and a booth's pinned `install apt` could not resolve against them (libxi-dev
+# wanted libxi6 2:1.8.2-2, the image had 2:1.8.2-2ubuntu0.26.04.1). A stage with
+# no setup RUN needs neither pin nor unpin.
 apt_snapshot_dockerfile_check() {
   awk -v f="$1" '
-    /^[[:space:]]*FROM[[:space:]]/              { declared = 0; next }
-    /^[[:space:]]*ARG[[:space:]]+APT_SNAPSHOT/  { declared = 1; next }
-    /^[[:space:]]*RUN[[:space:]]/ && !declared  {
-      printf "%s:%d: RUN before ARG APT_SNAPSHOT=\n", f, NR
+    function end_stage() {
+      if (setups && last != "unpin")
+        printf "%s:%d: the last RUN must be image-apt-snapshot--setup.sh unpin\n", f, lastline
     }
+    /^[[:space:]]*FROM[[:space:]]/ { end_stage(); declared = 0; pinned = 0; setups = 0; last = ""; next }
+    /^[[:space:]]*ARG[[:space:]]+APT_SNAPSHOT/ { declared = 1; next }
+    /^[[:space:]]*RUN[[:space:]]/ {
+      lastline = NR
+      if (!declared) printf "%s:%d: RUN before ARG APT_SNAPSHOT=\n", f, NR
+      if ($0 ~ /image-apt-snapshot--setup\.sh[[:space:]]+pin/)        { pinned = 1; last = "pin"; next }
+      if ($0 ~ /image-apt-snapshot--setup\.sh[[:space:]]+unpin/)      { last = "unpin"; next }
+      last = "other"
+      if ($0 ~ /--setup\.sh|apt--install\.sh/) {
+        setups = 1
+        if (!pinned) printf "%s:%d: setup RUN before image-apt-snapshot--setup.sh pin\n", f, NR
+      }
+    }
+    END { end_stage() }
   ' "$1"
 }

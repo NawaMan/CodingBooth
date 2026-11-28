@@ -18,6 +18,9 @@ LABEL com.codingbooth.desktop="wayland"
 # Given user is root and /opt/codingbooth/setups is in PATH (from base image)
 
 ARG APT_SNAPSHOT=
+# Every apt-get below, in setups that call it directly too, resolves against
+# APT_SNAPSHOT; the last RUN lifts it (see image-apt-snapshot--setup.sh).
+RUN image-apt-snapshot--setup.sh pin
 
 # Wayland-native desktop: labwc (wlroots) + wayvnc + noVNC.
 # See docs/BOOTH_VARIANTS.md and variants/desktop-wayland/README.md.
@@ -51,5 +54,8 @@ RUN cleanup-after--setup.sh
 
 # Clear the lock
 RUN rm -f /etc/.pwd.lock /etc/passwd.lock /etc/shadow.lock /etc/group.lock
+
+# Lift the build's apt pin: a booth built FROM this image pins itself, or not.
+RUN image-apt-snapshot--setup.sh unpin
 
 CMD ["start-wayland-wrapped"]

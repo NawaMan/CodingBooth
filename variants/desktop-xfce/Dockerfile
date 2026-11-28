@@ -22,6 +22,9 @@ LABEL com.codingbooth.desktop="x11"
 # from Ubuntu's live archive and leaves packages newer than the snapshot, which
 # a booth's own `install apt` (pinned to that snapshot) then cannot match.
 ARG APT_SNAPSHOT=
+# Every apt-get below, in setups that call it directly too, resolves against
+# APT_SNAPSHOT; the last RUN lifts it (see image-apt-snapshot--setup.sh).
+RUN image-apt-snapshot--setup.sh pin
 
 RUN xfce--setup.sh
 # Modern look. The packs only install; xfce-theme--setup.sh then picks the
@@ -71,5 +74,8 @@ RUN xfce-wallpaper--setup.sh
 
 # Clear the lock
 RUN rm -f /etc/.pwd.lock /etc/passwd.lock /etc/shadow.lock /etc/group.lock
+
+# Lift the build's apt pin: a booth built FROM this image pins itself, or not.
+RUN image-apt-snapshot--setup.sh unpin
 
 CMD ["start-xfce-wrapped"]

@@ -133,10 +133,28 @@ out="$(dfcheck $'FROM x AS one\nARG APT_SNAPSHOT=\nRUN a.sh\nFROM one AS two\nRU
 check "each stage needs its own ARG" \
     "$([[ "$out" == *"Dockerfile:5: RUN before"* && "$out" != *":3:"* ]] && echo true || echo false)" "$out"
 
+P='RUN image-apt-snapshot--setup.sh pin'
+U='RUN image-apt-snapshot--setup.sh unpin'
+
+out="$(dfcheck "FROM x"$'\n'"ARG APT_SNAPSHOT="$'\n'"$P"$'\n'"RUN xfce--setup.sh"$'\n'"RUN apt--install.sh zip"$'\n'"$U")"
+check "pin, setups, then unpin last passes" "$([[ -z "$out" ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck "FROM x"$'\n'"ARG APT_SNAPSHOT="$'\n'"RUN xfce--setup.sh"$'\n'"$P"$'\n'"RUN firefox--setup.sh"$'\n'"$U")"
+check "a setup RUN before the pin is named: its own apt-get would go live" \
+    "$([[ "$out" == *"Dockerfile:3: setup RUN before image-apt-snapshot--setup.sh pin"* && "$out" != *":5:"* ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck "FROM x"$'\n'"ARG APT_SNAPSHOT="$'\n'"$P"$'\n'"RUN xfce--setup.sh")"
+check "a missing unpin is named: booths would inherit the build's pin" \
+    "$([[ "$out" == *"Dockerfile:4: the last RUN must be image-apt-snapshot--setup.sh unpin"* ]] && echo true || echo false)" "$out"
+
+out="$(dfcheck "FROM x"$'\n'"ARG APT_SNAPSHOT="$'\n'"$P"$'\n'"$U"$'\n'"RUN vscode--setup.sh")"
+check "a setup RUN after the unpin is named" \
+    "$([[ "$out" == *"Dockerfile:5: the last RUN must be"* ]] && echo true || echo false)" "$out"
+
 # Every shipped variant must pass, so no catalog image installs from the live archive.
 for df in "$REPO_ROOT"/variants/*/Dockerfile; do
     out="$( source "$SOURCE"; apt_snapshot_dockerfile_check "$df" )"
-    check "variants/$(basename "$(dirname "$df")")/Dockerfile: no RUN before ARG APT_SNAPSHOT" \
+    check "variants/$(basename "$(dirname "$df")")/Dockerfile keeps every setup on the snapshot" \
         "$([[ -z "$out" ]] && echo true || echo false)" "$out"
 done
 

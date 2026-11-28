@@ -273,6 +273,10 @@ RUN set -euo pipefail                             \
 COPY --chmod=0755 ./setups/ /opt/codingbooth/setups/
 ENV PATH=/opt/codingbooth/setups:/home/coder/.local/bin:$PATH
 
+# Every apt-get below, in setups that call it directly too, resolves against
+# APT_SNAPSHOT; the last RUN lifts it (see image-apt-snapshot--setup.sh).
+RUN image-apt-snapshot--setup.sh pin
+
 # Branded wallpaper, shared by every desktop variant (kde/lxqt/xfce/wayland) so
 # it lives once here instead of duplicated per variant. Non-desktop variants
 # carry the few unused KB too, in exchange for one copy instead of four.
@@ -400,6 +404,9 @@ RUN chmod 0755 /usr/local/share/ttyd-split
 
 # Shared booth message wrapper infrastructure (nginx + overlay for all variants)
 RUN booth-message-wrapper--setup.sh
+
+# Lift the build's apt pin: a booth built FROM this image pins itself, or not.
+RUN image-apt-snapshot--setup.sh unpin
 
 # By default, start ttyd on port 10000 in the home directory (the online terminal)
 CMD ["bash","-lc","exec start-ttyd"]

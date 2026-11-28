@@ -159,6 +159,7 @@ setup	i3-default	1.0.0	9d1e51d1d23899ee8753b204850a4a4cb45c5637b44e2ad3c6c2c7350
 setup	i3-gaps	2.0.0	623e93ad9de6253390070a56c18f19a95a290b1014d81bce1863cbc150113c47	variants/base/setups/i3-gaps--setup.sh
 setup	idea	1.0.0	0343e418cc4d1351876942b9c64682efd880d5795bcb018cf75145e489b7957b	variants/base/setups/idea--setup.sh
 setup	idea-import-project	0.1.0	11c81558e5772651d36b1eb278c6ea4bdbb51e2992a562d3806c4b76c9dc9a9b	variants/base/setups/idea-import-project--setup.sh
+setup	image-apt-snapshot	1.0.0	ae89ab2925a785052dc8808f295e3d58b83cb2227352862255df8008ec38105e	variants/base/setups/image-apt-snapshot--setup.sh
 setup	inkscape	1.0.0	fa8885b0c921ffbc224a4577265504628ff7d8ba81dea6012895037b1be4bc71	variants/base/setups/inkscape--setup.sh
 setup	java-code-extension	1.0.0	0f3666aca2b43b5fe2ea5a21b2d4d0d558fe876dfc455b79f39520b9a003b6f0	variants/base/setups/java-code-extension--setup.sh
 setup	java-jjava-nb-kernel	1.1.0	06773dbfa44f99b518ebc5c8051bf91aa27ab45930889b61286f26a37e0b9217	variants/base/setups/java-jjava-nb-kernel--setup.sh
