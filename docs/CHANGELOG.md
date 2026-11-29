@@ -4,6 +4,8 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+## 0.84.0
+
 - **Wrapper `1.0.0` — the wrapper has its own version line.** The Homebrew formula `codingbooth`
   installs only the wrapper and is now versioned by it, not by the CodingBooth release, so the
   wrapper jumps from `0.17.0` to `1.0.0` to sit above every number the formula carried before
