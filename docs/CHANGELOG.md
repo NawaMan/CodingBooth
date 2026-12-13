@@ -4,6 +4,12 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **EnvFolio 2.4.0 is the default** (`envfolio` template, and the base image from its next build),
+  up from 2.2.0. 2.3.0 brought `@{=…}` in vars files (one variable for each item under a folder);
+  2.4.0 brings `folio exec --restart`, `--restart-on-failure`, `--every <interval>`,
+  `--cron <expression>` and `--detach --log <file>`: the passphrase is asked once and Folio keeps
+  the values in its memory, never the passphrase, to run the command again unattended.
+
 ## 0.84.0
 
 - **Wrapper `1.0.0` — the wrapper has its own version line.** The Homebrew formula `codingbooth`
