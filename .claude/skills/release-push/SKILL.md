@@ -1,6 +1,6 @@
 ---
 name: release-push
-description: Cut a release from the current --rc version — offer to refresh catalog version pins, drop the rc suffix in version.txt and README.md, commit, push main to origin, then reopen the tree by bumping to the next minor --rc1 and committing that WITHOUT pushing. Use when the user says "release", "cut a release", "make the version non-rc", "/release-push", or asks to publish the current version.
+description: Cut a release from the current --rc version — offer to refresh catalog version pins, drop the rc suffix in version.txt (and set README.md to the release), commit, push main to origin, then reopen the tree by bumping to the next minor --rc1 and committing that WITHOUT pushing. Use when the user says "release", "cut a release", "make the version non-rc", "/release-push", or asks to publish the current version.
 ---
 
 # Cut a release and reopen the tree
@@ -16,9 +16,9 @@ commit — they ride the same push.
 0c. catalog item versions — build/check-catalog-versions.sh must pass; bump cb-version where it fails;
     build/check-setup-shadowing.sh must pass; delete any .booth/setups/ copy of a built-in
 0d. apt snapshot — pin apt-snapshot.txt a week back, move the examples to it → commit (not the version commit)
-1.  version.txt/README.md: X.Y.Z--rcN → X.Y.Z    → commit "X.Y.Z"
+1.  version.txt (+ README.md, CODINGBOOTH.md): X.Y.Z--rcN → X.Y.Z → commit "X.Y.Z"
 2.                                                → git push origin main
-3.  version.txt/README.md: X.Y.Z → X.(Y+1).0--rc1 → commit "X.(Y+1).0--rc1"  → NO push
+3.  version.txt only: X.Y.Z → X.(Y+1).0--rc1      → commit "X.(Y+1).0--rc1"  → NO push
 4.  report
 4b. GHA host-provision test on origin/main (the release commit) — must be green before step 5
 5.  offer to dispatch `Release everything`, wait for a yes, then watch it
@@ -55,7 +55,7 @@ Four things stop the release:
 
 - **Version is already non-rc.** Either a release is half-done or the user means something else. Ask.
 - **Not on `main`.** Releases are cut from `main`. Stop.
-- **Dirty tree.** The version commit must contain *only* `version.txt` and `README.md` (see step 1),
+- **Dirty tree.** The version commit must contain *only* `version.txt`, `README.md` and `CODINGBOOTH.md` (see step 1),
   so anything uncommitted either belongs in its own commit first or must not land. Report what is
   dirty and wait — never `git add -A` your way through this.
 - **Unpushed commits you did not expect.** `origin/main..main` is what step 2 publishes, including
@@ -252,20 +252,22 @@ retimed-public-history concern, so never push on inferred consent.
 
 ## 1. Drop the rc, commit
 
-Use the script — it edits **both** files and validates the format. Do not hand-edit them.
+Use the script — it edits `version.txt` and, for a stable version, the `**Current Version:**` line
+of `README.md` and `CODINGBOOTH.md` (they show the last stable release), and validates the format.
+Do not hand-edit them.
 
 ```bash
 ./build/set-version.sh 0.65.0      # X.Y.Z, no suffix
-git diff                           # expect exactly 2 files, 1 line each
-git add README.md version.txt
+git diff                           # expect exactly 3 files, 1 line each
+git add README.md CODINGBOOTH.md version.txt
 git commit -m "0.65.0"
 ```
 
 Commit message is **the bare version, nothing else, verbatim** — no prefix, no body. `0.65.0` for a
 release, `0.66.0--rc1` for a bump. Copy the string `set-version.sh` was given, suffix and all.
 
-The commit touches **only** `version.txt` and `README.md`. Verified against history: `1eb2846d`
-(`0.64.0`) and `27a3eab6` (`0.65.0--rc`) are both exactly those two files. If `git diff --cached`
+The release commit touches **only** `version.txt`, `README.md` and `CODINGBOOTH.md`; the rc bump in
+step 3 touches `version.txt` alone (the README keeps showing the release). If `git diff --cached`
 shows anything else, stop — something got swept in.
 
 ## 2. Push main
@@ -288,8 +290,8 @@ Next **minor**, rc1 — `0.65.0` → `0.66.0--rc1`. (A patch-level reopen would 
 `0.65.1--rc1`; only do that if the user says so.)
 
 ```bash
-./build/set-version.sh 0.66.0--rc1
-git add README.md version.txt
+./build/set-version.sh 0.66.0--rc1    # version.txt only; README keeps showing 0.65.0
+git add version.txt
 git commit -m "0.66.0--rc1"
 ```
 
@@ -459,7 +461,8 @@ first.
 Two details that make step 1 non-negotiable:
 
 - **`Release CodingBooth` verifies `README.md` matches `version.txt`** and fails on a mismatch. This
-  is why `set-version.sh` (which writes both) is mandatory and hand-editing one file is not an option.
+  is why `set-version.sh` (which writes both for a stable version) is mandatory and hand-editing one
+  file is not an option.
 - **`Publish docker images` builds natively per-architecture** — amd64 and arm64 each on their own
   runner, pushed by digest, then merged into the multi-arch tag and signed. A local
   `./build/build-all.sh --push` cannot match that: it cross-builds arm64 under QEMU, which is both

@@ -4,11 +4,14 @@
 # you may not use this file except in compliance with the License.
 
 #
-# set-version.sh - Set the project version in version.txt and README.md
+# set-version.sh - Set the project version in version.txt (and, for a release, the docs)
 #
 # Usage: ./set-version.sh <version>
 #   <version> must match  #.#.#  optionally followed by  --rc#
 #   (where # is one or more digits), e.g. 0.54.0  or  0.54.0--rc1
+#
+# The "**Current Version:**" lines of README.md and CODINGBOOTH.md show the last stable release,
+# so only a stable version (no --rc) is written there; an --rc version changes version.txt alone.
 #
 set -euo pipefail
 
@@ -16,6 +19,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION_FILE="$ROOT/version.txt"
 README_FILE="$ROOT/README.md"
+MANUAL_FILE="$ROOT/CODINGBOOTH.md"   # optional: updated alongside README.md when present
 
 VERSION_RE='^[0-9]+\.[0-9]+\.[0-9]+(--rc[0-9]+)?$'
 
@@ -50,13 +54,22 @@ fi
 # version.txt: bare version, trailing newline (matches existing format).
 printf '%s\n' "$VERSION" > "$VERSION_FILE"
 
-# README.md: replace only the version token after the 'v', preserve the rest
-# of the line (e.g. the " — [View Changelog](...)" suffix). Write via temp file
-# so it is portable across BSD (macOS) and GNU sed.
-tmp="$(mktemp)"
-sed "s|\(\*\*Current Version:\*\* v\)[^ ]*|\1${VERSION}|" "$README_FILE" > "$tmp"
-mv "$tmp" "$README_FILE"
-
 echo "Version set to $VERSION"
 echo "  $VERSION_FILE"
-echo "  $README_FILE"
+
+# The docs show the last stable release: leave them alone for an --rc.
+if [[ "$VERSION" == *--rc* ]]; then
+  echo "  (README.md unchanged: it shows the last stable release)"
+  exit 0
+fi
+
+# Replace only the version token after the 'v', preserve the rest of the line
+# (e.g. the " — [View Changelog](...)" suffix). Write via temp file so it is
+# portable across BSD (macOS) and GNU sed.
+for f in "$README_FILE" "$MANUAL_FILE"; do
+  [ -f "$f" ] || continue
+  tmp="$(mktemp)"
+  sed "s|\(\*\*Current Version:\*\* v\)[^ ]*|\1${VERSION}|" "$f" > "$tmp"
+  cat "$tmp" > "$f" && rm -f "$tmp"
+  echo "  $f"
+done

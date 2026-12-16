@@ -1,6 +1,6 @@
 # CodingBooth User Manual
 
-**Current Version:** v0.50.0--rc1 — [View Changelog](docs/CHANGELOG.md)
+**Current Version:** v0.85.0 — [View Changelog](docs/CHANGELOG.md)
 
 This manual is the comprehensive feature reference for **CodingBooth** — a tool that delivers fully reproducible, isolated development environments. Everything `booth` can do is documented here, organized for the user's perspective: install, scaffold, run, customize, observe, and clean up.
 
@@ -811,7 +811,7 @@ Repo-only scripts that exist for people hacking on CodingBooth itself. End users
 ./on-board-me.sh
 ```
 
-Installs `.githooks/pre-commit`, which prevents committing when `version.txt` and `README.md` have mismatched versions. The hook only triggers when either file is staged.
+Installs `.githooks/pre-commit`, which keeps the version lines consistent: `README.md` and this manual show the last stable release, and `version.txt` the version in development (`--rc`). On a stable `version.txt` the README must match it; on an `--rc` it must show a release no newer than it. The hook only triggers when one of those files is staged.
 
 
 ## Guidance & Limitations
