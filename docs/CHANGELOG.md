@@ -4,6 +4,12 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **EnvFolio 2.5.0 is the default** (the `envfolio` template and the base image), up from 2.4.0.
+  A hardening release: `folio exec --detach` claims its `--pid-file` at once; `--log` and
+  `--pid-file` refuse symlinks and files owned by someone else; `--from` refuses an export file
+  that is not yours or that others can write; `exec` and `shell` turn off core dumps. No new
+  dependencies and no changed commands.
+
 - **The README shows the latest release, not the version in development.** Its
   `**Current Version:**` line (and `CODINGBOOTH.md`'s, which was stuck at `v0.50.0--rc1`) now reads
   the last stable release, e.g. `v0.85.0`, while `version.txt` carries `0.86.0--rc1`.
