@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # strip-session-stamp.sh — remove a worktree's session version stamp from its branch history.
 #
-# A worktree session retargets version.txt and the README "**Current Version:**" line to
-# x.y.z--<name> (see AGENTS.md → *Worktree version stamp*). That stamp is a session label and must
-# not reach main — neither the commit that sets it, nor the one that restores it, nor a stamp that
+# A worktree session retargets version.txt to x.y.z--<name> (see AGENTS.md → *Worktree version
+# stamp*); older sessions stamped the README "**Current Version:**" line too. That stamp is a
+# session label and must not reach main — neither the commit that sets it, nor the one that restores it, nor a stamp that
 # rode along inside a feature commit. Landing runs this in the worktree, BEFORE `git rebase main`:
 #
 #   build/strip-session-stamp.sh [<base>]      # <base> defaults to main
 #
-# It rewrites every commit in merge-base(<base>, HEAD)..HEAD so that version.txt and the README
-# version line hold the value they had at the merge-base (the version the branch started from):
+# It rewrites every commit in merge-base(<base>, HEAD)..HEAD so that version.txt holds the value it
+# had at the merge-base. The README version line shows the last stable release (a bare X.Y.Z); a
+# commit whose README line holds a suffixed version (x.y.z--<name>, or an --rc a restore put back)
+# gets the merge-base's README value instead, while a bare X.Y.Z the branch set on purpose is kept:
 #   - a commit left identical to its parent (stamp-only / restore-only) is dropped;
 #   - a commit that also changed other things keeps them, minus the stamp;
 #   - author, committer, dates and message are kept.
@@ -43,6 +45,9 @@ commits=$(git rev-list --reverse "$fork..HEAD")
 version_blob=$(git rev-parse -q --verify "$fork:version.txt") || die "no version.txt at $fork"
 want=$(git cat-file blob "$version_blob" | tr -d ' \t\r\n')
 [[ -n "$want" ]] || die "version.txt is empty at $fork"
+# The README's own version token at the fork (empty if it had no version line then).
+want_readme=$(git show "$fork:README.md" 2>/dev/null \
+  | sed -n 's/.*\*\*Current Version:\*\* v\([^ ]*\).*/\1/p' | head -1 || true)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -56,10 +61,16 @@ for c in $commits; do
   git read-tree "$c"
 
   git update-index --cacheinfo "100644,$version_blob,version.txt"
+  readme_token=""
   if readme=$(git rev-parse -q --verify "$c:README.md"); then
+    readme_token=$(git cat-file blob "$readme" \
+      | sed -n 's/.*\*\*Current Version:\*\* v\([^ ]*\).*/\1/p' | head -1 || true)
+  fi
+  # Only a suffixed README version is a stamp; a bare X.Y.Z is the branch's own (a deliberate edit).
+  if [[ -n "$want_readme" && "$readme_token" == *--* ]]; then
     # Same pattern the pre-commit hook reads: "**Current Version:** v<version>".
     new_readme=$(git cat-file blob "$readme" \
-      | sed -E "s/^(.*\*\*Current Version:\*\* v)[^ ]+(.*)$/\1${want}\2/" \
+      | sed -E "s/^(.*\*\*Current Version:\*\* v)[^ ]+(.*)$/\1${want_readme}\2/" \
       | git hash-object -w --stdin)
     mode=$(git ls-tree "$c" README.md | cut -d' ' -f1)
     git update-index --cacheinfo "$mode,$new_readme,README.md"
@@ -100,5 +111,5 @@ if [[ "$parent" == "$old_tip" ]]; then
   exit 0
 fi
 git reset -q --keep "$parent"
-echo "strip-session-stamp: '$branch' $kept kept, $cleaned cleaned, $dropped dropped (version stays $want)"
+echo "strip-session-stamp: '$branch' $kept kept, $cleaned cleaned, $dropped dropped (version stays $want, README v$want_readme)"
 echo "  old tip: $old_tip   (undo: git reset --keep $old_tip)"

@@ -250,10 +250,11 @@ answer to worktree — hand the setup itself to `work-start`. Do **not** invent 
 Q&A, docs-only nits the user wants on main, or a one-line fix they explicitly want in place.
 
 **Worktree version stamp.** As soon as you are inside `worktree/<name>/`, retarget `version.txt`
-and the README `**Current Version:**` line from main's `x.x.x--rcN` (or bare `x.x.x`) to
-`x.x.x--<name>`. Keep the numeric triple; replace any existing `--…` suffix with `--<name>`.
-Example: `0.77.0--rc2` → `0.77.0--anythingllm`. The pre-commit hook requires those two files to
-match, so edit both. Do **not** use `build/set-version.sh` for this — it only accepts `--rc#`.
+from main's `x.x.x--rcN` (or bare `x.x.x`) to `x.x.x--<name>`. Keep the numeric triple; replace any
+existing `--…` suffix with `--<name>`. Example: `0.77.0--rc2` → `0.77.0--anythingllm`. Leave the
+README `**Current Version:**` line alone: it shows the last stable release, not the version in
+development, and the pre-commit hook accepts that. Do **not** use `build/set-version.sh` for this —
+it only accepts `--rc#`.
 
 That label is how the CLI and Docker image tags (`nawaman/codingbooth:base-0.77.0--anythingllm`)
 tell this session apart from main's `--rc` tag. After stamping, retag the local images rather than
@@ -272,8 +273,7 @@ done
 ```
 
 The stamp is a **session label, not a release**. Commit it like any other change during the
-session (on its own or riding inside a feature commit — either is fine, and the pre-commit hook
-needs the two files to match). Do **not** add a "restore main version" commit before landing:
+session (on its own or riding inside a feature commit — either is fine). Do **not** add a "restore main version" commit before landing:
 landing runs `build/strip-session-stamp.sh`, which rewrites the branch so that the stamp commit, any
 restore commit, and the stamp inside feature commits are all gone. Main's history shows only the
 real changes, and `x.x.x--<name>` never reaches it.
@@ -300,7 +300,8 @@ Summary of the procedure:
    (`git stash push -u -m "land-<branch>"` — skip if main is already clean).
 2. **In the worktree**, strip the session stamp from the branch history, then rebase onto main:
    `build/strip-session-stamp.sh && git rebase main`. The script rebuilds every branch commit with
-   `version.txt` and the README `**Current Version:**` line at the value the branch forked from:
+   `version.txt` and the README `**Current Version:**` line each at the value it had where the
+   branch forked (older sessions stamped the README too):
    stamp-only and restore-only commits are dropped, and a stamp inside a feature commit is removed
    from it (the rest of the commit is kept). Nothing is replayed, so it cannot conflict, and the
    rebase then cannot conflict on the version either. No "restore main version" commit is made.

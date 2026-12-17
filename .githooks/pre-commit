@@ -1,20 +1,53 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Only check when version.txt or README.md is staged
+# README.md's "**Current Version:**" line shows the last STABLE release (X.Y.Z), not the
+# version in development. So:
+#   - version.txt stable (X.Y.Z)              → README must show exactly that version;
+#   - version.txt with a suffix (--rcN, --<session-name>) → README must show a bare X.Y.Z
+#     that is not above version.txt's numeric triple (the release before it, or that triple).
+
+# CODINGBOOTH.md's "**Current Version:**" line must show the same version as README.md's.
+
+# Only check when version.txt, README.md or CODINGBOOTH.md is staged
 STAGED=$(git diff --cached --name-only)
-if ! echo "$STAGED" | grep -qE '^(version\.txt|README\.md)$'; then
+if ! echo "$STAGED" | grep -qE '^(version\.txt|README\.md|CODINGBOOTH\.md)$'; then
   exit 0
 fi
 
 VERSION=$(tr -d ' \t\r\n' < version.txt)
 README_VERSION=$(sed -n 's/.*\*\*Current Version:\*\* v\([^ ]*\).*/\1/p' README.md)
 
-if [ "$VERSION" != "$README_VERSION" ]; then
-  echo "ERROR: Version mismatch"
+fail() {
+  echo "ERROR: README.md version line does not fit version.txt"
   echo "  version.txt:  $VERSION"
   echo "  README.md:    $README_VERSION"
   echo ""
-  echo "Update README.md to match version.txt before committing."
+  echo "$1"
   exit 1
+}
+
+STABLE_RE='^[0-9]+\.[0-9]+\.[0-9]+$'
+
+if [[ -f CODINGBOOTH.md ]]; then
+  MANUAL_VERSION=$(sed -n 's/.*\*\*Current Version:\*\* v\([^ ]*\).*/\1/p' CODINGBOOTH.md)
+  if [[ -n "$MANUAL_VERSION" && "$MANUAL_VERSION" != "$README_VERSION" ]]; then
+    fail "CODINGBOOTH.md shows v$MANUAL_VERSION; it must show the same version as README.md."
+  fi
+fi
+
+if [[ "$VERSION" =~ $STABLE_RE ]]; then
+  [[ "$VERSION" == "$README_VERSION" ]] \
+    || fail "On a stable version.txt the README must show the same version (use build/set-version.sh)."
+  exit 0
+fi
+
+[[ "$README_VERSION" =~ $STABLE_RE ]] \
+  || fail "The README shows the last stable release: a bare X.Y.Z, never an --rc or session version."
+
+# README version must not be above version.txt's numeric triple.
+IFS=. read -r v1 v2 v3 <<<"${VERSION%%--*}"
+IFS=. read -r r1 r2 r3 <<<"$README_VERSION"
+if (( r1 > v1 || (r1 == v1 && (r2 > v2 || (r2 == v2 && r3 > v3))) )); then
+  fail "The README's stable version is above the version in development."
 fi

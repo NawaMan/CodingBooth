@@ -1,6 +1,6 @@
 # CodingBooth
 
-**Current Version:** v0.86.0--rc1
+**Current Version:** v0.85.0
 
 ![Works On My Machine](docs/Works-On-My-Machine-small.png)
 
@@ -599,8 +599,10 @@ If you're contributing to CodingBooth, run the onboarding script to set up git h
 ./on-board-me.sh
 ```
 
-This activates a **pre-commit hook** that prevents committing when `version.txt` and `README.md` have mismatched versions.
-The hook only triggers when either file is staged — it won't interfere with unrelated commits.
+This activates a **pre-commit hook** that keeps the version lines consistent. `README.md` and `CODINGBOOTH.md` show the
+last stable release, while `version.txt` holds the version in development (e.g. `0.86.0--rc1`): on a stable
+`version.txt` the README must match it exactly, and on an `--rc` it must show a release no newer than it.
+The hook only triggers when one of those files is staged — it won't interfere with unrelated commits.
 
 ---
 

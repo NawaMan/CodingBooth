@@ -58,15 +58,21 @@ jobs:
           fi
           echo "Stable version — proceeding."
 
-      - name: Verify README version matches version.txt
+      # README.md and CODINGBOOTH.md show the last STABLE release, so between releases they
+      # lag version.txt's --rc (README v0.85.0 while version.txt is 0.86.0--rc1). The step above
+      # has already refused an --rc, so here — on the release commit — all three must agree:
+      # build/set-version.sh wrote them together.
+      - name: Verify README and CODINGBOOTH.md show the release in version.txt
         run: |
           set -euo pipefail
           VERSION="${{ steps.get_version.outputs.version }}"
-          README_VERSION=$(grep -oP '(?<=\*\*Current Version:\*\* v)[^ ]+' README.md)
-          if [ "$VERSION" != "$README_VERSION" ]; then
-            echo "::error::Version mismatch — version.txt: $VERSION, README.md: $README_VERSION"
-            exit 1
-          fi
+          for f in README.md CODINGBOOTH.md; do
+            DOC_VERSION=$(grep -oP '(?<=\*\*Current Version:\*\* v)[^ ]+' "$f" | head -1 || true)
+            if [ "$VERSION" != "$DOC_VERSION" ]; then
+              echo "::error::Version mismatch — version.txt: $VERSION, $f: ${DOC_VERSION:-<no version line>} (run build/set-version.sh $VERSION)"
+              exit 1
+            fi
+          done
           echo "Versions match: $VERSION"
 
       # ---------------------------------------------------------

@@ -35,8 +35,8 @@ git merge-tree --write-tree main <branch> >/dev/null; echo $?   # 0 = clean, 1 =
 ```
 
 `merge-tree` is a genuine dry run — it writes nothing to the index or working tree. A conflict it
-reports in `version.txt` / `README.md`'s version line alone is the session stamp, which step 2
-strips before the rebase — not a real conflict.
+reports in `version.txt` (or, on a branch from an older session, `README.md`'s version line) alone
+is the session stamp, which step 2 strips before the rebase — not a real conflict.
 
 **Merge form is decided on the commits that survive the strip.** Stamp-only and restore-only
 commits (`chore: stamp worktree version…`, `chore: restore main version…`) are dropped in step 2,
@@ -116,7 +116,8 @@ git -C <main-clone> stash list --format='%H %gs' | grep "land-<branch>"   # capt
 
 ## 2. Strip the session stamp, then rebase onto main
 
-`version.txt` / README `**Current Version:**` were retargeted to `x.x.x--<name>` for this session —
+`version.txt` was retargeted to `x.x.x--<name>` for this session (older sessions stamped the README
+`**Current Version:**` line too) —
 a session label, not a release, and it must not show up in main's history at all: not the stamp
 commit, not a restore commit, not the stamp riding inside a feature commit. **Do not** make a
 "restore main version" commit. Strip it from the branch instead, then rebase:
@@ -128,8 +129,10 @@ git diff main -- version.txt             # must be empty
 git rebase main
 ```
 
-The script rebuilds every branch commit from its own tree with both version spots set to the
-value the branch forked from — stamp-only and restore-only commits are dropped, a stamp inside a
+The script rebuilds every branch commit from its own tree with both version spots (`version.txt`
+and the README line, which shows the last stable release) set to the value each had where the branch
+forked (a bare `X.Y.Z` the branch set in the README on purpose is kept; only a suffixed one is a
+stamp) — stamp-only and restore-only commits are dropped, a stamp inside a
 feature commit is removed from it, everything else (other README edits, author, dates, message)
 is kept. Nothing is replayed as a patch, so it cannot conflict, and because the branch no longer
 changes the version, the rebase cannot conflict on it even if main moved from `--rc1` to `--rc2`

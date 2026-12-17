@@ -4,6 +4,13 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **The README shows the latest release, not the version in development.** Its
+  `**Current Version:**` line (and `CODINGBOOTH.md`'s, which was stuck at `v0.50.0--rc1`) now reads
+  the last stable release, e.g. `v0.85.0`, while `version.txt` carries `0.86.0--rc1`.
+  `build/set-version.sh` writes the docs only for a stable version, the pre-commit hook accepts an
+  `--rc` `version.txt` with an older release in the README, worktree sessions stamp `version.txt`
+  alone, and `build/strip-session-stamp.sh` restores the README line from where the branch forked.
+
 ## 0.85.0
 
 - **EnvFolio 2.4.0 is the default** (the `envfolio` template and the base image), up from
