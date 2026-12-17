@@ -131,7 +131,8 @@ git rebase main
 
 The script rebuilds every branch commit from its own tree with both version spots (`version.txt`
 and the README line, which shows the last stable release) set to the value each had where the branch
-forked — stamp-only and restore-only commits are dropped, a stamp inside a
+forked (a bare `X.Y.Z` the branch set in the README on purpose is kept; only a suffixed one is a
+stamp) — stamp-only and restore-only commits are dropped, a stamp inside a
 feature commit is removed from it, everything else (other README edits, author, dates, message)
 is kept. Nothing is replayed as a patch, so it cannot conflict, and because the branch no longer
 changes the version, the rebase cannot conflict on it even if main moved from `--rc1` to `--rc2`

@@ -89,6 +89,18 @@ check "release-meanwhile: README shows the release" "**Current Version:** v0.82.
 check "release-meanwhile: README edit kept"         "body edited" "$(grep -F 'body' README.md)"
 check "release-meanwhile: no version change"        "" "$(git diff main feat -- version.txt)"
 
+# --- 4c. a branch that sets the README's release on purpose (bare X.Y.Z) keeps it; only the
+#         version.txt stamp goes. Forked from a main whose README still showed its --rc.
+new_repo deliberate
+sed -i 's/v0\.81\.0/v0.82.0--rc1/' README.md; git commit -qam "old-style main README"
+git checkout -q main; git merge -q --ff-only feat; git checkout -q feat
+stamp feat; sed -i 's/v0\.82\.0--rc1/v0.81.0/' README.md; echo d >> code.txt
+git commit -qam "README shows the release"
+"$STRIP" >/dev/null 2>&1 || fail "deliberate: strip exits 0"
+check "deliberate: README change kept"   "**Current Version:** v0.81.0" "$(grep -F 'Current Version' README.md)"
+check "deliberate: version.txt unstamped" "" "$(git diff main feat -- version.txt)"
+check "deliberate: one commit left"      "README shows the release" "$(git log --format=%s main..feat)"
+
 # --- 5. refusals leave the branch untouched.
 new_repo refuse
 stamp feat; git commit -qam "chore: stamp"

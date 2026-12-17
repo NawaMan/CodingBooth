@@ -8,9 +8,10 @@
 #
 #   build/strip-session-stamp.sh [<base>]      # <base> defaults to main
 #
-# It rewrites every commit in merge-base(<base>, HEAD)..HEAD so that version.txt and the README
-# version line each hold the value they had at the merge-base (the README line shows the last
-# stable release, so its value differs from version.txt's while main is on an --rc):
+# It rewrites every commit in merge-base(<base>, HEAD)..HEAD so that version.txt holds the value it
+# had at the merge-base. The README version line shows the last stable release (a bare X.Y.Z); a
+# commit whose README line holds a suffixed version (x.y.z--<name>, or an --rc a restore put back)
+# gets the merge-base's README value instead, while a bare X.Y.Z the branch set on purpose is kept:
 #   - a commit left identical to its parent (stamp-only / restore-only) is dropped;
 #   - a commit that also changed other things keeps them, minus the stamp;
 #   - author, committer, dates and message are kept.
@@ -60,7 +61,13 @@ for c in $commits; do
   git read-tree "$c"
 
   git update-index --cacheinfo "100644,$version_blob,version.txt"
-  if [[ -n "$want_readme" ]] && readme=$(git rev-parse -q --verify "$c:README.md"); then
+  readme_token=""
+  if readme=$(git rev-parse -q --verify "$c:README.md"); then
+    readme_token=$(git cat-file blob "$readme" \
+      | sed -n 's/.*\*\*Current Version:\*\* v\([^ ]*\).*/\1/p' | head -1 || true)
+  fi
+  # Only a suffixed README version is a stamp; a bare X.Y.Z is the branch's own (a deliberate edit).
+  if [[ -n "$want_readme" && "$readme_token" == *--* ]]; then
     # Same pattern the pre-commit hook reads: "**Current Version:** v<version>".
     new_readme=$(git cat-file blob "$readme" \
       | sed -E "s/^(.*\*\*Current Version:\*\* v)[^ ]+(.*)$/\1${want_readme}\2/" \
