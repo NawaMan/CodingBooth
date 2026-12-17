@@ -460,9 +460,10 @@ first.
 
 Two details that make step 1 non-negotiable:
 
-- **`Release CodingBooth` verifies `README.md` matches `version.txt`** and fails on a mismatch. This
-  is why `set-version.sh` (which writes both for a stable version) is mandatory and hand-editing one
-  file is not an option.
+- **`Release CodingBooth` verifies `README.md` and `CODINGBOOTH.md` show the version in
+  `version.txt`** and fails on a mismatch (between releases they show the last release, lagging the
+  `--rc`, but the release commit must have all three equal). This is why `set-version.sh` (which
+  writes all three for a stable version) is mandatory and hand-editing one file is not an option.
 - **`Publish docker images` builds natively per-architecture** — amd64 and arm64 each on their own
   runner, pushed by digest, then merged into the multi-arch tag and signed. A local
   `./build/build-all.sh --push` cannot match that: it cross-builds arm64 under QEMU, which is both
