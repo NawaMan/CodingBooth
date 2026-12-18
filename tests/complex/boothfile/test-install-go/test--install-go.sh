@@ -9,6 +9,7 @@
 # Verifies that the go install manager is reachable end-to-end:
 #   1. `install go github.com/rakyll/hey@latest` compiles to RUN go--install.sh (known manager)
 #   2. The package actually installs in a real build
+#   5. A compiled package (stringer) installs after prebuilt ones (gopls, hey)
 #
 # Test 1 is docker-free (emit-dockerfile only). Test 2 builds a real image and
 # runs only when a locally-rebuilt base image is present (cb-local/codingbooth),
@@ -79,6 +80,21 @@ if [[ "$ACTUAL" == "1" ]]; then
     print_test_result "true" "$0" "4" "the installed binary is in \$GOBIN"
 else
     print_test_result "false" "$0" "4" "the installed binary should be in \$GOBIN"
+    echo "  Actual output: $ACTUAL"
+    FAILED=$((FAILED + 1))
+fi
+
+# Test 5: a compiled install after prebuilt ones works. gopls and hey are prebuilt
+# and put ~/go/bin in place first; stringer has no prebuilt, so go install compiles
+# it. When the prebuilt step left ~/go root-owned, that go install failed the build
+# with "mkdir /home/coder/go/pkg: permission denied". Check all three binaries are
+# in $GOBIN and that ~/go is the user's.
+ACTUAL=$(run_coding_booth --silence-build -- \
+    'ls "$GOBIN" | grep -cxE "gopls|hey|stringer"; stat -c %U "$HOME/go"' 2>/dev/null | tail -2 | tr '\n' ' ') || ACTUAL=""
+if [[ "$ACTUAL" == "3 coder " ]]; then
+    print_test_result "true" "$0" "5" "compiled stringer installs after prebuilt gopls and hey; ~/go is coder's"
+else
+    print_test_result "false" "$0" "5" "compiled stringer should install after prebuilt gopls and hey, with ~/go owned by coder"
     echo "  Actual output: $ACTUAL"
     FAILED=$((FAILED + 1))
 fi

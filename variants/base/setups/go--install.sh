@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.2.0
+# cb-version: 1.2.1
 
 # This script installs Go packages for the booth user ('coder' unless CB_USER_NAME says otherwise).
 # It requires go--setup.sh to have been run first.
@@ -81,7 +81,9 @@ for pkg in "$@"; do
     if found="$(cb_prebuilt_go "$pkg")"; then
         read -r tool version exe <<< "$found"
         if cb_prebuilt_install "$tool" "$version" native "$PREBUILT_TMP/$tool"; then
-            install -d -o "$CB_USER_NAME" -g "$(id -gn "$CB_USER_NAME")" "$GO_BIN_DIR"
+            # Create ~/go as well: `install -d` owns only the last directory, and a
+            # root-owned ~/go stops a later `go install` making ~/go/pkg.
+            install -d -o "$CB_USER_NAME" -g "$(id -gn "$CB_USER_NAME")" "${CB_USER_HOME}/go" "$GO_BIN_DIR"
             install -m 755 -o "$CB_USER_NAME" -g "$(id -gn "$CB_USER_NAME")" \
                 "$PREBUILT_TMP/$tool/bin/$exe" "$GO_BIN_DIR/$exe"
             echo "✅ $pkg → prebuilt $tool $version in $GO_BIN_DIR/$exe"

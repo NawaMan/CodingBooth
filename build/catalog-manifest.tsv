@@ -132,7 +132,7 @@ setup	glow	1.0.1	63217b577156384552fb0999aeb3d26f94fee65a568964b6347c44c3af6bb8d
 setup	gnupg	0.6.0	2875f6aaebc680a9bcd1dc03662bc3a3eaf45d04e2efb0aabb1f89f9ba89546d	variants/base/setups/gnupg--setup.sh
 setup	go	1.3.0	d34d1844fd67e7487a354af3333e62029748f4c420d980cb5c324072bbb9a6e9	variants/base/setups/go--setup.sh
 setup	go-code-extension	1.0.0	14b5c05adef0b6e5f5eb1593ef84feca1320bdf1ad6150cf845e96b39c822371	variants/base/setups/go-code-extension--setup.sh
-setup	go-nb-kernel	1.3.0	fe102a2e59f6c19521f6fb74ec6454a4ea55601ce474c54c105ee6c8f9cc0f65	variants/base/setups/go-nb-kernel--setup.sh
+setup	go-nb-kernel	1.3.1	c8c09bede48deaf54386ab18149af8f75a911c0180f8851698a9c6b268130252	variants/base/setups/go-nb-kernel--setup.sh
 setup	google-chrome	1.1.0	4747c061f49b7eea76796abc4425f0e563611222452911f064464f8531b1a21b	variants/base/setups/google-chrome--setup.sh
 setup	goose	1.0.1	5339f39f0490eb5b49e723e615d5e43ac387f71571163f2b4113d8bd21de33f7	variants/base/setups/goose--setup.sh
 setup	goose-lang	0.1.1	2e3d66ee6f526a95ac867ca1f348be9aa489332e43f381a140bad70967a84a8e	variants/base/setups/goose-lang--setup.sh
@@ -382,7 +382,7 @@ install	deno	1.1.0	2905be7c89ba5e4373b977e9e4808110b9962e1390c84e94887a19b75ad24
 install	deno-pkg	1.1.0	f5d1c561bfa7bce83383f46107fb364ee0c35c167255dbaa1f79dd5338771d6d	variants/base/setups/deno-pkg--install.sh
 install	dotnet	1.1.0	b6d90ac63653d095a9b2b1f61f7ccdbda34b40da5dd8c6819a97f31470d0d77c	variants/base/setups/dotnet--install.sh
 install	gem	1.1.0	5120cbba3d841894c5f2a3a314bb435c40d71dd3b652b79a7071d42b5bc4b74c	variants/base/setups/gem--install.sh
-install	go	1.2.0	38f2792e4eabc0fc1f8adb32612d472b92a6519ba27b17a653d7f80813b6a374	variants/base/setups/go--install.sh
+install	go	1.2.1	b92ac17960610228a9706cd3cb6f2e9f83c3cfa724baa6172a3f9ded19a06f96	variants/base/setups/go--install.sh
 install	hex	1.0.0	5a5be06dabc640025bc5462f5c635c7f3a6c9db38eb06d4094791d2c24db088f	variants/base/setups/hex--install.sh
 install	jetbrains-plugin	0.1.0	f3a0db39c95e8e5da538e772999657b98246abf6e30582825335433d1c90e3fb	variants/base/setups/jetbrains-plugin--install.sh
 install	lsp	0.2.0	e99814e1fe99ab11818b8d2091fa9f4f34b8f91dc8417ecc7276945828605799	variants/base/setups/lsp--install.sh

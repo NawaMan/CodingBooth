@@ -17,6 +17,12 @@ This file contains a list of changes for each released version.
   `--rc` `version.txt` with an older release in the README, worktree sessions stamp `version.txt`
   alone, and `build/strip-session-stamp.sh` restores the README line from where the branch forked.
 
+- **`install go` compiles again after a prebuilt Go tool.** Since 0.83.0, a prebuilt Go tool
+  (gopls, dlv, hey, …) left `~/go` owned by root, so the next `install go` of a package with no
+  prebuilt stopped the image build with `mkdir /home/coder/go/pkg: permission denied`. A Go
+  booth that installs gopls and then, say, `golangci-lint/cmd/golangci-lint` (the v1 path) hit
+  it. `go--install.sh` and the `go-nb-kernel` setup now create `~/go` itself as the booth user.
+
 ## 0.85.0
 
 - **EnvFolio 2.4.0 is the default** (the `envfolio` template and the base image), up from

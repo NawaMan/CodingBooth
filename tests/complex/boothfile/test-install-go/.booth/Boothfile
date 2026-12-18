@@ -1,4 +1,9 @@
 # syntax=codingbooth/boothfile:1
 # Sanity test: install go <pkg> builds and installs.
+# gopls and hey come prebuilt; stringer is not, so it is compiled with go install.
+# Prebuilt first, compiled after, is the order that once left ~/go root-owned, so
+# go install could not create ~/go/pkg and the build failed.
 setup go
+install go golang.org/x/tools/gopls@latest
 install go github.com/rakyll/hey@latest
+install go golang.org/x/tools/cmd/stringer@latest
