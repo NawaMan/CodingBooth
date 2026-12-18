@@ -4,6 +4,11 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **KDE image build fails instead of shipping without its desktop.** When the first package
+  install failed (an apt outage, say), `kde--setup.sh` fell back to `kde-plasma-desktop` without
+  the X11 session packages, and the image built "successfully" with no `startplasma-x11`. The
+  fallback now keeps `plasma-session-x11`/`kwin-x11`, and the build stops if `startplasma-x11` is
+  missing.
 - **Catalog version pins for 0.86.0.** Defaults, fallbacks and `suggests` move to the current
   releases; each new default was checked to download for amd64 and arm64.
   - **Major and default shifts:** **Node.js 26 LTS** is the `nodejs` default (was 24; also

@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.0.0
+# cb-version: 1.0.1
 
 # kde--setup.sh — root-only installer for KDE Plasma + VNC + noVNC + Dolphin & Konsole pinned + NO LOCK SCREEN
 # Installs deps, writes /etc/profile.d/99-cb-kde.sh, creates /usr/local/bin/start-kde,
@@ -44,13 +44,23 @@ apt-get update
 # without these there is no kwin_x11 and no startplasma-x11, and the VNC
 # session below has nothing to start. Plasma 5 (Ubuntu 24.04) has neither
 # package, so add them only when the archive carries them.
+X11_SESSION_PACKAGES=""
 for p in plasma-session-x11 kwin-x11; do
-  if apt-cache show "$p" >/dev/null 2>&1; then KDE_PACKAGES="$KDE_PACKAGES $p"; fi
+  if apt-cache show "$p" >/dev/null 2>&1; then X11_SESSION_PACKAGES="$X11_SESSION_PACKAGES $p"; fi
 done
-if ! apt-get install -y $KDE_PACKAGES $VNC_STACK_PACKAGES $EXTRA_PACKAGES; then
+# The fallback keeps the X11 session packages: a failed first install (an apt
+# outage, say) once fell through to kde-plasma-desktop alone and shipped an image
+# with no startplasma-x11.
+if ! apt-get install -y $KDE_PACKAGES $X11_SESSION_PACKAGES $VNC_STACK_PACKAGES $EXTRA_PACKAGES; then
   echo "ℹ️ Falling back to alternate KDE package names…"
-  apt-get install -y kde-plasma-desktop $VNC_STACK_PACKAGES $EXTRA_PACKAGES || \
-  apt-get install -y plasma-desktop $VNC_STACK_PACKAGES $EXTRA_PACKAGES
+  apt-get install -y kde-plasma-desktop $X11_SESSION_PACKAGES $VNC_STACK_PACKAGES $EXTRA_PACKAGES || \
+  apt-get install -y plasma-desktop $X11_SESSION_PACKAGES $VNC_STACK_PACKAGES $EXTRA_PACKAGES
+fi
+# The VNC session below runs startplasma-x11; an image without it has no desktop.
+# Fail the build here rather than ship one.
+if ! command -v startplasma-x11 >/dev/null 2>&1; then
+  echo "❌ startplasma-x11 is missing after the KDE install; the X11 session would not start" >&2
+  exit 1
 fi
 apt-get clean && rm -rf /var/lib/apt/lists/*
 

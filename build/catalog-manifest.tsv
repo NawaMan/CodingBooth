@@ -180,7 +180,7 @@ setup	k3d	1.0.1	0db611cfe07ec79c085bd8117912237489767deb3b73cda4bad0c076b2a3833c
 setup	k9s	1.0.1	fe31974f666395901dcd0adba531b09002c166f065d5ff65c3acc76cb7382e08	variants/base/setups/k9s--setup.sh
 setup	kafka	1.2.0	bbaa248d1a33feadc6f5b5f2b51edf65174bd818996a9cdb37b8f3e729fda033	variants/base/setups/kafka--setup.sh
 setup	kafka-start	1.0.0	c5a77fe9cf39c04a3027f6ba5a0ecd42bc4a7eb2b3381bc26103b6fee2f399eb	variants/base/setups/kafka-start--setup.sh
-setup	kde	1.0.0	4c28f8908904f6fd7a2331d08089f1f115a70aaa7af99812d73edd91f8c23c85	variants/base/setups/kde--setup.sh
+setup	kde	1.0.1	99b1f08fd4464e55bdc733b0225e633d7d9c8e55cfad2b6131b9146cee74f321	variants/base/setups/kde--setup.sh
 setup	kde-wallpaper	1.0.0	ec76abf4bf6c84e2897f7eba786daac467ab0ebb285c713350c43077f5eb302f	variants/base/setups/kde-wallpaper--setup.sh
 setup	kind	1.0.0	bbe71aadcd2a12a78bebf990222f3ff71c2640d2d2d3f0e5da37bfa7145dddc9	variants/base/setups/kind--setup.sh
 setup	kitty	1.2.0	a85ab296334b74bc701563a6f7f5e20f9c1586aba7a04710384d168ca2d31c89	variants/base/setups/kitty--setup.sh
