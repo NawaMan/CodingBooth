@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.1.0
+# cb-version: 1.1.1
 
 set -Eeuo pipefail
 
@@ -52,7 +52,9 @@ apt-get install -y --no-install-recommends gnupg curl lsb-release
 # first attempt followed by the whole body. Downloading first removes that hazard
 # and lets --retry-all-errors cover a registry 5xx.
 REDIS_KEY="$(mktemp)"
-curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o "$REDIS_KEY" https://packages.redis.io/gpg
+# Redis moved the key on 2026-12-16 (new RSA-4096 key 7D18B311…B649); the old
+# https://packages.redis.io/gpg now answers 403.
+curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o "$REDIS_KEY" https://packages.redis.io/keys/deb
 gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg < "$REDIS_KEY"
 rm -f "$REDIS_KEY"
 

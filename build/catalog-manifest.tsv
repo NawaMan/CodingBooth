@@ -305,7 +305,7 @@ setup	r-rscript	1.1.0	74bcc3dd04cda58af751c83f39c7a3d4d68b6a0cf121ac1032b3285817
 setup	rabbitmq	1.0.0	a5e324a05d784123c249be40cb9c41414329fd6ce56a4ef8fac635ec0f4522e5	variants/base/setups/rabbitmq--setup.sh
 setup	rabbitmq-start	1.0.0	bb57019f9e5c917228a3ada0d261e1be1a5d94a93effa8b19d29d4b5c1a44bbc	variants/base/setups/rabbitmq-start--setup.sh
 setup	react-code-extension	1.0.0	8bb6ef0bb516214b1c400b43adab0c66850b0eb3d1ea6da4cf505cf98536f21e	variants/base/setups/react-code-extension--setup.sh
-setup	redis	1.1.0	3124e306a1c97b502ea697d39affc8904807c0b32ffb0648ac2e61a63d3c271f	variants/base/setups/redis--setup.sh
+setup	redis	1.1.1	104c486292826c87b6eb7b1e821142169e1d31b556ebc29fbb88abc86c273b36	variants/base/setups/redis--setup.sh
 setup	remotion	1.0.0	fc59662c620d12e0808051db5456c7b360bfd6aba90d5b66bb79165fdd547f0f	variants/base/setups/remotion--setup.sh
 setup	rescript	1.0.0	92689dd78af9431decab0d72bc60eb6a0f4a435777b6d6b78d0eac263427cb57	variants/base/setups/rescript--setup.sh
 setup	rescript-code-extension	1.0.0	03df70f3dbc594b9cfae9cba6e889bc20960da7a0b48358b10fe1ecd45d47b3c	variants/base/setups/rescript-code-extension--setup.sh

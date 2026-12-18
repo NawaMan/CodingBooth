@@ -4,6 +4,9 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Redis installs again.** Redis moved its apt signing key on 2026-12-16; the old
+  `https://packages.redis.io/gpg` answers 403, so `setup redis` failed. It now fetches
+  `https://packages.redis.io/keys/deb`.
 - **KDE image build fails instead of shipping without its desktop.** When the first package
   install failed (an apt outage, say), `kde--setup.sh` fell back to `kde-plasma-desktop` without
   the X11 session packages, and the image built "successfully" with no `startplasma-x11`. The
