@@ -113,6 +113,7 @@ func TestDrift_BoothAsCoderCopy(t *testing.T) {
 var skippedBaseSetups = map[string]string{
 	"cleanup-after--setup.sh":         "wipes /tmp, /var/tmp and /root/.cache: an image-size step",
 	"booth-message-wrapper--setup.sh": "the nginx message overlay: container-only",
+	"image-apt-snapshot--setup.sh":    "pins apt to the image's snapshot for an image build: the target keeps its live apt",
 }
 
 var setupCmd = regexp.MustCompile(`^([A-Za-z0-9._-]+--setup\.sh)\b`)

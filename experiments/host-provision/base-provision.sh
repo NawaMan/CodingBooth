@@ -17,7 +17,7 @@
 # no longer hashes to the value below. After a base change, mirror it here (or
 # add a skip line saying why not), then put the new hash in:
 #   sed 's/\r$//' variants/base/Dockerfile | sha256sum
-# mirrors variants/base/Dockerfile sha256: 7a0b0d3a118a88d71b50e0a620872e0c577a7d009e770fb291ad848a38a1eb46
+# mirrors variants/base/Dockerfile sha256: 3f2fd299253f71d3ad6f81546078b65331f859364ca167c3820bc6f1094bf958
 # -----------------------------------------------------------------------------
 
 set -euo pipefail
@@ -145,18 +145,20 @@ run_setup() {
   printf '\n[base-provision] --- %s\n' "$*"
   bash -lc "$*"
 }
+skip "image-apt-snapshot--setup.sh pin: freezes apt to the image's snapshot for an image build; the target keeps its live apt"
 run_setup tls--setup.sh
 run_setup viewmd--setup.sh
-run_setup glow--setup.sh --version 3.0.0
+run_setup glow--setup.sh --version 3.1.0
 run_setup gnupg--setup.sh --version 2.5.24
 run_setup envfolio--setup.sh
 run_setup just--setup.sh
 run_setup lazygit--setup.sh
-run_setup superfile--setup.sh --version 1.6.0
-run_setup differ--setup.sh --version 1.8.1
+run_setup superfile--setup.sh --version 1.6.1
+run_setup differ--setup.sh --version 1.9.0
 run_setup "ttt--setup.sh --version 1.9.0 && ttt-lsp--setup.sh && ln -sf /usr/local/bin/ttt /usr/local/bin/editor"
 run_setup fira-code-nerd-font--setup.sh
 run_setup ttyd-nerd-font-index--setup.sh
+skip "image-apt-snapshot--setup.sh unpin: nothing was pinned"
 skip "cleanup-after--setup.sh: wipes /tmp, /var/tmp and /root/.cache -- an image-size step, harmful on a live machine"
 
 step "Entry scripts"
