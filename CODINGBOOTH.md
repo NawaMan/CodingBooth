@@ -1,6 +1,6 @@
 # CodingBooth User Manual
 
-**Current Version:** v0.85.0 — [View Changelog](docs/CHANGELOG.md)
+**Current Version:** v0.86.0 — [View Changelog](docs/CHANGELOG.md)
 
 This manual is the comprehensive feature reference for **CodingBooth** — a tool that delivers fully reproducible, isolated development environments. Everything `booth` can do is documented here, organized for the user's perspective: install, scaffold, run, customize, observe, and clean up.
 
