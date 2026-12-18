@@ -23,27 +23,34 @@ SCRIPT="$REPO_ROOT/variants/base/setups/erlang--setup.sh"
 
 FAILED=0
 
+# The default is catalog data: read it from the script, so a pin bump needs no test edit.
+DEFAULT=$(sed -nE 's/^OTP_DEFAULT_VERSION="([0-9]+)".*/\1/p' "$SCRIPT" | head -1)
+if [[ -z "$DEFAULT" ]]; then
+    print_test_result "false" "$0" "0" "could not read OTP_DEFAULT_VERSION from $SCRIPT"
+    exit 1
+fi
+
 HELP_OUT=$(env EUID=0 "$SCRIPT" --help 2>&1) || true
-if echo "$HELP_OUT" | grep -q "default (OTP 28)"; then
-    print_test_result "true"  "$0" "1" "--help names OTP 28 as the default"
+if echo "$HELP_OUT" | grep -qF "default (OTP $DEFAULT)"; then
+    print_test_result "true"  "$0" "1" "--help names OTP $DEFAULT as the default"
 else
-    print_test_result "false" "$0" "1" "--help should name OTP 28 as the default"
+    print_test_result "false" "$0" "1" "--help should name OTP $DEFAULT as the default"
     echo "  out: $HELP_OUT"
     FAILED=$((FAILED + 1))
 fi
 
-if echo "$HELP_OUT" | grep -q "Supported OTP versions: 26, 27, 28"; then
-    print_test_result "true"  "$0" "2" "--help lists 28 as supported"
+if echo "$HELP_OUT" | grep -E "^Supported OTP versions:" | grep -qE "(^|[ ,])$DEFAULT(,|\$)"; then
+    print_test_result "true"  "$0" "2" "--help lists $DEFAULT as supported"
 else
-    print_test_result "false" "$0" "2" "--help should list 28 as supported"
+    print_test_result "false" "$0" "2" "--help should list $DEFAULT as supported"
     echo "  out: $HELP_OUT"
     FAILED=$((FAILED + 1))
 fi
 
-if grep -qE '26\|27\|28' "$SCRIPT"; then
-    print_test_result "true"  "$0" "3" "allow-list case includes 28"
+if grep -qE "^[[:space:]]*([0-9]+\|)*$DEFAULT(\|[0-9]+)*\)" "$SCRIPT"; then
+    print_test_result "true"  "$0" "3" "allow-list case includes $DEFAULT"
 else
-    print_test_result "false" "$0" "3" "allow-list case should include 28"
+    print_test_result "false" "$0" "3" "allow-list case should include $DEFAULT"
     FAILED=$((FAILED + 1))
 fi
 
