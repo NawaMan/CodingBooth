@@ -4,7 +4,7 @@
 env APT_SNAPSHOT=20261210T000000Z
 
 arg OCAML_TOOLS_REVISION=1
-arg OCAML_VERSION=5.4.1
+arg OCAML_VERSION=5.5.2
 
 setup ocaml --version ${OCAML_VERSION} --tools-revision ${OCAML_TOOLS_REVISION}
 env OPAMROOT=/opt/ocaml/ocaml-${OCAML_VERSION}-tools${OCAML_TOOLS_REVISION}/opam

@@ -3,7 +3,7 @@
 
 env APT_SNAPSHOT=20261210T000000Z
 
-arg PYTHON_VERSION=3.14.10
+arg PYTHON_VERSION=3.14.11
 
 setup host-audio
 env CB_PYENV_ROOT=/opt/pyenv

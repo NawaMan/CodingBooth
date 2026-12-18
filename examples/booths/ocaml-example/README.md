@@ -6,7 +6,7 @@ This example is an OCaml workspace with Dune, UTop and OCamlFormat. The bundled 
 
 The toolchain is the part worth having done for you. Building the OCaml compiler plus Dune, UTop and OCamlFormat through opam compiles everything from source; it takes a long time and once ran a build host out of memory. Here the `ocaml` setup unpacks a prebuilt bundle from CodingBoothPrebuilt instead — compiler, tools and a ready opam switch named `booth` — so the first `booth` is a download, not a compile. The tests use plain assertions and need no extra opam packages; anything you `opam install` yourself may still compile from source.
 
-**Stack:** OCaml 5.4.1, Dune, UTop, OCamlFormat, opam
+**Stack:** OCaml 5.5.2, Dune, UTop, OCamlFormat, opam
 
 ## Quick start
 
@@ -84,7 +84,7 @@ After editing `src/calc.ml`, quit and run `just repl` again to pick up the chang
 
 | Component  | Details                                                       |
 |------------|---------------------------------------------------------------|
-| Language   | OCaml 5.4.1 (prebuilt), opam switch `booth`                   |
+| Language   | OCaml 5.5.2 (prebuilt), opam switch `booth`                   |
 | Build      | Dune 3.24 — `src/` library, `bin/` CLI, `test/` tests         |
 | REPL       | UTop 2.17 (`just repl`)                                       |
 | Formatter  | OCamlFormat 0.29 (`just fmt`, pinned in `.ocamlformat`)       |
