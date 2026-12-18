@@ -478,7 +478,7 @@ templates/
 └── booth-vm/              # 3 templates
 ```
 
-At v0.83.0: **223 templates** and **377 extensions** across **9 categories**.
+At v0.86.0: **223 templates** and **377 extensions** across **9 categories**.
 See the [catalog inventory](../UNDERSTAND_SETUPS.md#catalog-inventory) for definitions and
 reproducible counts. These selections generate configuration; the separate runtime catalog
-contains **368 setup scripts** and **24 install scripts**.
+contains **369 setup scripts** and **24 install scripts**.

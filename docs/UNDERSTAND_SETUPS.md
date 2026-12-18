@@ -5,11 +5,11 @@ container. Read this first; the detailed references are linked from each section
 
 ## Catalog inventory
 
-Counts for **v0.83.0**, including the experimental OCaml prebuilt toolchain:
+Counts for **v0.86.0**, including the experimental OCaml prebuilt toolchain:
 
 | Kind | Count | What is counted |
 | --- | ---: | --- |
-| Setup scripts | **368** | Top-level `variants/base/setups/*--setup.sh` |
+| Setup scripts | **369** | Top-level `variants/base/setups/*--setup.sh` |
 | Install scripts | **24** | Top-level `variants/base/setups/*--install.sh` |
 | Templates | **223** | `templates/<category>/<name>/template.toml` |
 | Extensions | **377** | `*--extension.toml` beside a parent template, including auto-selected extensions |
