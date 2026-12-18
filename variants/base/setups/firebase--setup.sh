@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.0.0
+# cb-version: 1.1.0
 
 set -Eeuo pipefail
 
@@ -12,7 +12,7 @@ Usage:
   $0 [--node-version <MAJOR>]
 
 Examples:
-  $0                     # install with Node.js 20 (default)
+  $0                     # install with Node.js 26 (default)
   $0 --node-version 22   # use Node.js 22
 
 Notes:
@@ -26,11 +26,11 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
 # ---- defaults / args ----
-NODE_MAJOR=24
+NODE_MAJOR=26
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --node-version) shift; NODE_MAJOR="${1:-24}"; shift ;;
+    --node-version) shift; NODE_MAJOR="${1:-26}"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "❌ Unknown arg: $1" >&2; usage; exit 2 ;;
   esac

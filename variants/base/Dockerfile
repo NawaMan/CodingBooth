@@ -316,7 +316,7 @@ RUN tls--setup.sh
 RUN viewmd--setup.sh
 
 # Terminal Markdown renderer (glow) - pinned; the glow template picks another release
-RUN glow--setup.sh --version 3.0.0
+RUN glow--setup.sh --version 3.1.0
 
 # GnuPG 2.5 (Ubuntu ships the end-of-life 2.4) - built into /usr/local, ahead of /usr/bin on PATH
 RUN gnupg--setup.sh --version 2.5.24
@@ -332,11 +332,11 @@ RUN lazygit--setup.sh
 
 # Modern file manager (superfile, spf) - pinned; the superfile template picks
 # another release. $EXPLORER and `explorer` stay Midnight Commander (mc).
-RUN superfile--setup.sh --version 1.6.0
+RUN superfile--setup.sh --version 1.6.1
 
 # Agent change review (differ) - pinned; review what an agent changed and send
 # it line comments in its tmux pane. The differ template picks another release.
-RUN differ--setup.sh --version 1.8.1
+RUN differ--setup.sh --version 1.9.0
 
 # Default text editor (TTT) - pinned; the ttt template picks another release.
 # ttt-lsp points it at whichever language servers a booth installs.

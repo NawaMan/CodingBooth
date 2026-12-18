@@ -1,4 +1,4 @@
-cb-version = "0.1.1"
+cb-version = "0.2.0"
 display-name = "CUDA Toolkit"
 display-disc = "NVIDIA CUDA compiler and libraries (nvcc)"
 display-detail = """Installs the CUDA Toolkit (nvcc, headers, runtime libraries) via NVIDIA's own apt repo. \
@@ -34,6 +34,7 @@ run-args = [
 default = "latest"
 suggests = [
     "latest",
+    "13-5",
     "13-4",
     "13-3",
 ]

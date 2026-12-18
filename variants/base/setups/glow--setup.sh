@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.0.1
+# cb-version: 1.1.0
 
 # glow--setup.sh — Install glow, Charm's terminal Markdown renderer, from
 # GitHub releases.
@@ -16,7 +16,7 @@ Usage:
 
 Examples:
   $0                       # latest stable glow
-  $0 --version 3.0.0       # pin a release
+  $0 --version 3.1.0       # pin a release
 
 Notes:
 - Installs glow to /usr/local/bin/glow, with its man page and
@@ -28,7 +28,7 @@ USAGE
 }
 
 # ---- defaults / args ----
-GLOW_FALLBACK_VER="3.0.0"   # used when 'latest' cannot be resolved
+GLOW_FALLBACK_VER="3.1.0"   # used when 'latest' cannot be resolved
 REQ_VER="latest"
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -42,7 +42,7 @@ done
 VERSION_RE='^[0-9]+\.[0-9]+\.[0-9]+$'
 REQ_VER="${REQ_VER#v}"
 if [[ "$REQ_VER" != "latest" ]] && ! [[ "$REQ_VER" =~ $VERSION_RE ]]; then
-  echo "❌ Not a glow version: '${REQ_VER}' (expected X.Y.Z, for example 3.0.0)" >&2
+  echo "❌ Not a glow version: '${REQ_VER}' (expected X.Y.Z, for example 3.1.0)" >&2
   exit 2
 fi
 

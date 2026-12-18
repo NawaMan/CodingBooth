@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.0.0
+# cb-version: 1.1.0
 
 set -Eeuo pipefail
 
@@ -12,13 +12,13 @@ Usage:
   $0 [<OTP_VERSION>] [--otp-version <ver>] [--with-rebar3|--no-rebar3]
 
 Examples:
-  $0                       # install default (OTP 28)
+  $0                       # install default (OTP 29)
   $0 26                    # pin OTP 26 (latest 26.x)
   $0 --otp-version 27      # pin OTP 27 (latest 27.x)
   $0 --otp-version 27.3.4  # pin an exact OTP release
   $0 --no-rebar3           # skip rebar3
 
-Supported OTP versions: 26, 27, 28
+Supported OTP versions: 26, 27, 28, 29
 
 Notes:
 - Installs a prebuilt Erlang/OTP from builds.hex.pm (the builds Hex, Elixir
@@ -34,7 +34,7 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (use sudo)"; exit 1; }
 
 # --- Defaults ---
-OTP_DEFAULT_VERSION="28"
+OTP_DEFAULT_VERSION="29"
 OTP_VERSION_INPUT=""
 WITH_REBAR3=1
 
@@ -62,8 +62,8 @@ OTP_VERSION="${OTP_REQUESTED%%.*}"
 
 # Validate
 case "$OTP_VERSION" in
-  26|27|28) ;;
-  *) echo "❌ Unsupported OTP version: ${OTP_REQUESTED} (supported: 26, 27, 28)" >&2; usage; exit 2 ;;
+  26|27|28|29) ;;
+  *) echo "❌ Unsupported OTP version: ${OTP_REQUESTED} (supported: 26, 27, 28, 29)" >&2; usage; exit 2 ;;
 esac
 
 # --- Platform ---

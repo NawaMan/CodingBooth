@@ -1,4 +1,4 @@
-cb-version = "0.1.0"
+cb-version = "0.2.0"
 display-name = "FreeLens"
 display-disc = "Kubernetes IDE (GUI, requires desktop variant)"
 display-detail = """Installs FreeLens — a free, MIT-licensed Kubernetes IDE, the actively-maintained \
@@ -19,8 +19,8 @@ tags = [
 ]
 
 [params.FREELENS_VERSION]
-default = "1.10.3"
-suggests = ["1.10.3"]
+default = "2.1.0"
+suggests = ["2.1.0", "1.10.3"]
 
 [params.FREELENS_THEME]
 default = "dark"

@@ -1,4 +1,4 @@
-cb-version = "0.2.1"
+cb-version = "0.3.0"
 display-name = "PostgREST [experimental]"
 display-disc = "Experimental — REST API over a PostgreSQL database"
 display-detail = """EXPERIMENTAL — new, not yet battle-tested; expect rough edges. \
@@ -20,7 +20,7 @@ tags = [
 
 [params.POSTGREST_VERSION]
 default = "latest"
-suggests = ["latest", "16.6"]
+suggests = ["latest", "16.8", "16.6"]
 
 [params.POSTGREST_PORT]
 default = "3000"

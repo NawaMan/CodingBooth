@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.1
+# cb-version: 0.2.0
 
 # superfile--setup.sh — Install the superfile terminal file manager (spf) from
 # GitHub releases, with a default config that does not check for updates.
@@ -16,7 +16,7 @@ Usage:
 
 Examples:
   $0                       # latest stable superfile
-  $0 --version 1.6.0       # pin a release
+  $0 --version 1.6.1       # pin a release
 
 Notes:
 - Installs spf to /usr/local/bin/spf, and links /usr/local/bin/superfile to it
@@ -32,7 +32,7 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
 # ---- defaults / args ----
-SUPERFILE_FALLBACK_VER="1.6.0"   # used when 'latest' cannot be resolved
+SUPERFILE_FALLBACK_VER="1.6.1"   # used when 'latest' cannot be resolved
 REQ_VER="latest"
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -76,7 +76,7 @@ else
 fi
 
 if ! [[ "$VERSION" =~ $VERSION_RE ]]; then
-  echo "❌ Not a superfile version: '${VERSION}' (expected X.Y.Z, for example 1.6.0)" >&2
+  echo "❌ Not a superfile version: '${VERSION}' (expected X.Y.Z, for example 1.6.1)" >&2
   exit 2
 fi
 

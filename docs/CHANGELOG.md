@@ -4,6 +4,24 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Catalog version pins for 0.86.0.** Defaults, fallbacks and `suggests` move to the current
+  releases; each new default was checked to download for amd64 and arm64.
+  - **Major and default shifts:** **Node.js 26 LTS** is the `nodejs` default (was 24; also
+    `firebase`'s Node, and `mermaid`'s Node when none is installed); **Ruby 4.0** (was 3.4);
+    **Erlang/OTP 29** (was 28; `erlang` now accepts 29); **mermaid-cli 12** (12.2.0, was 11.17.1);
+    **freelens 2** (2.1.0, was 1.10.3); **floci 1.x** (fallback 1.1.2, was 0.4.0); **appwrite-cli
+    29** (fallback 29.0.0, was 28.14.0); **ttt 2.0** (fallback 2.0.0, was 1.8.0); **roc 0.1.0**
+    (was `alpha4-rolling`).
+  - **Minor and patch:** go 1.27.5, python 3.14.11, julia 1.13.5, swift 6.4.4, scala 3.10.1,
+    kotlin 2.5.0, clojure 1.12.8.1686, ocaml 5.5.2, kafka 4.4.0, gradle 9.9.4, n8n 2.49.9,
+    appwrite-server 1.9.11, hoppscotch 2026.11.1, cloudbeaver 26.3.0, postgrest 16.8, orca
+    1.4.312, lazygit 0.68.0, cloudflared 2026.12.1, thinkrail 0.5.0, goose-lang 2026.6, buf
+    1.76.0, heidisql 12.23, dblab 0.55.3, zed 1.33.0, sccache 0.21.0, superfile 1.6.1, croft
+    0.2.258, glow 3.1.0, fresh 0.5.11, differ 1.9.0, elan 4.5.0, jdtls 1.64.0, kitty 0.51.1, caddy
+    (`tls`) 2.11.9. The base image's glow, superfile and differ move with them.
+  - **New `suggests` only:** harlequin 2.18.0, flutter 3.50.3, gh 2.108.0, rust 1.100.1, cuda
+    13-5, lean 4.37.0, dbeaver 26.3.0.
+
 - **EnvFolio 2.5.0 is the default** (the `envfolio` template and the base image), up from 2.4.0.
   A hardening release: `folio exec --detach` claims its `--pid-file` at once; `--log` and
   `--pid-file` refuse symlinks and files owned by someone else; `--from` refuses an export file

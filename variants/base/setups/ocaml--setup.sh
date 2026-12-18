@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.2
+# cb-version: 0.2.0
 #
 # EXPERIMENTAL: no tests/ suite yet; examples/booths/ocaml-example exercises it.
 
@@ -14,8 +14,8 @@ usage() {
 Usage: ocaml--setup.sh [--version X.Y.Z] [--tools-revision N]
 
 Installs a prebuilt OCaml compiler, Dune, UTop and OCamlFormat, with opam.
-Defaults: --version 5.4.1 --tools-revision 1
-Example: setup ocaml --version 5.4.1
+Defaults: --version 5.5.2 --tools-revision 1
+Example: setup ocaml --version 5.5.2
 
 Archives are built by NawaMan/CodingBoothPrebuilt for each Ubuntu release and CPU.
 An unavailable archive is an error; this setup never compiles from source.
@@ -24,7 +24,7 @@ versions=<version>-tools<revision>. Additional opam packages may compile locally
 EOF
 }
 
-OCAML_VERSION=5.4.1
+OCAML_VERSION=5.5.2
 TOOLS_REVISION=1
 while (( $# )); do
     case "$1" in

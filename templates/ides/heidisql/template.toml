@@ -1,4 +1,4 @@
-cb-version = "0.3.0"
+cb-version = "0.4.0"
 display-name = "HeidiSQL"
 display-disc = "Native Linux HeidiSQL database GUI"
 display-detail = "Installs HeidiSQL's native Linux build (currently beta upstream), a lightweight GUI for MySQL, MariaDB, PostgreSQL, SQL Server, and SQLite. Requires a desktop variant. Comes prebuilt from CodingBoothPrebuilt on amd64 and arm64."
@@ -12,7 +12,7 @@ tags = [
 
 [params.HEIDISQL_VERSION]
 default = "latest"
-suggests = ["latest", "12.22"]
+suggests = ["latest", "12.23", "12.22"]
 
 [segments]
 "Boothfile--60" = """

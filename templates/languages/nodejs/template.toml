@@ -1,4 +1,4 @@
-cb-version = "1.0.1"
+cb-version = "1.1.0"
 display-name = "Node.js"
 primary = true
 display-disc = "Node.js runtime with npm package manager"
@@ -11,8 +11,8 @@ tags = [
 ]
 
 [params.NODE_VERSION]
-default = "24"
-suggests = ["24", "26", "22", "20"]
+default = "26"
+suggests = ["26", "24", "22", "20"]
 
 [segments]
 Boothfile = """

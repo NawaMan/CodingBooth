@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.1
+# cb-version: 0.2.0
 
 # differ--setup.sh — Install differ, a terminal reviewer for what a coding
 # agent changed, from GitHub releases.
@@ -16,7 +16,7 @@ Usage:
 
 Examples:
   $0                       # latest stable differ
-  $0 --version 1.8.1       # pin a release
+  $0 --version 1.9.0       # pin a release
 
 Notes:
 - Installs differ to /usr/local/bin/differ
@@ -29,7 +29,7 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
 # ---- defaults / args ----
-DIFFER_FALLBACK_VER="1.8.1"   # used when 'latest' cannot be resolved
+DIFFER_FALLBACK_VER="1.9.0"   # used when 'latest' cannot be resolved
 REQ_VER="latest"
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -70,7 +70,7 @@ else
 fi
 
 if ! [[ "$VERSION" =~ $VERSION_RE ]]; then
-  echo "❌ Not a differ version: '${VERSION}' (expected X.Y.Z, for example 1.8.1)" >&2
+  echo "❌ Not a differ version: '${VERSION}' (expected X.Y.Z, for example 1.9.0)" >&2
   exit 2
 fi
 

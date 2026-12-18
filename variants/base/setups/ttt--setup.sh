@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.3.1
+# cb-version: 0.4.0
 
 # ttt--setup.sh — Install the TTT terminal editor from GitHub releases.
 set -Eeuo pipefail
@@ -15,7 +15,7 @@ Usage:
 
 Examples:
   $0                       # latest stable TTT
-  $0 --version 1.8.0       # pin a release
+  $0 --version 2.0.0       # pin a release
 
 Notes:
 - Installs the Linux release binary under /opt/ttt
@@ -35,7 +35,7 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
 # ---- defaults / args ----
-TTT_FALLBACK_VER="1.8.0"
+TTT_FALLBACK_VER="2.0.0"
 REQ_VER="latest"
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -81,7 +81,7 @@ else
 fi
 
 if ! [[ "$VERSION" =~ $VERSION_RE ]]; then
-  echo "❌ Not a TTT version: '${VERSION}' (expected X.Y.Z, for example 1.8.0)" >&2
+  echo "❌ Not a TTT version: '${VERSION}' (expected X.Y.Z, for example 2.0.0)" >&2
   exit 2
 fi
 

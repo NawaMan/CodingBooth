@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.0
+# cb-version: 0.2.0
 
 # freelens--setup.sh — Install FreeLens (MIT-licensed Kubernetes IDE, an
 # actively-maintained fork of OpenLens) from official GitHub releases (DEB),
@@ -23,11 +23,11 @@ Arguments:
 
 Examples:
   $0                       # default version, dark theme
-  $0 1.10.3 --theme system
+  $0 2.1.0 --theme system
 USAGE
 }
 
-FREELENS_VERSION_DEFAULT="1.10.3"
+FREELENS_VERSION_DEFAULT="2.1.0"
 
 [[ $EUID -eq 0 ]] || { echo "❌ This script must be run as root (use sudo)" >&2; exit 1; }
 

@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.0.0
+# cb-version: 1.1.0
 
 set -Eeuo pipefail
 
@@ -28,9 +28,9 @@ USAGE
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
 # ---- defaults / args ----
-# Roc uses GitHub release tags as version names. Stable-ish: 'alpha4-rolling'.
+# Roc uses GitHub release tags as version names. Stable: '0.1.0'.
 # The rolling 'nightly' tag is also accepted (uses date-stamped 'latest' asset).
-ROC_DEFAULT_VER="alpha4-rolling"
+ROC_DEFAULT_VER="0.1.0"
 REQ_VER=""
 DO_VERIFY=0
 
@@ -71,7 +71,7 @@ rm -rf "$TARGET_DIR"; mkdir -p "$TARGET_DIR/bin"
 
 # Roc has two asset-naming schemes:
 #   nightly tag:        roc_nightly-linux_<arch>-latest.tar.gz
-#   named (alphaN-...): roc-linux_<arch>-<tag>.tar.gz
+#   named (0.1.0, alphaN-...): roc-linux_<arch>-<tag>.tar.gz
 if [[ "$ROC_TAG" == "nightly" ]]; then
   ASSET="roc_nightly-linux_${RARCH}-latest.tar.gz"
 else

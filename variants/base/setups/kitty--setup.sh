@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.1.0
+# cb-version: 1.2.0
 
 # kitty--setup.sh — installs the Kitty terminal emulator from a pinned,
 # checksum-verified upstream release.
@@ -56,9 +56,9 @@ fi
 HOME=/root
 
 # ---- pinned release ----
-KITTY_VERSION="0.49.2"
-KITTY_SHA256_X86_64="d573618b911e9c461bd421b96c13c74c7f1cb2f1ac9c327818d4ff84366cf5c6"
-KITTY_SHA256_ARM64="0c81a995614426cccf0fecaf7d104d47cd63bbccf173d14976e9f92e3d60fce6"
+KITTY_VERSION="0.51.1"
+KITTY_SHA256_X86_64="d309be978f017dbdcccae175d281092fefe7c8bc64478fa620581604ab0b53c0"
+KITTY_SHA256_ARM64="9c3e8e38a5068c511e3a94e065cbd2c5af4922d76d2d205d5084018e8572648d"
 
 REQ_VER=""
 REQ_SHA=""

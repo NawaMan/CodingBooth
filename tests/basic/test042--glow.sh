@@ -31,13 +31,15 @@ else
   FAILED=$((FAILED + 1))
 fi
 
-# Test 2: glow reports the pinned version
+# Test 2: glow reports the version the base Dockerfile pins (read from it, so a
+# pin bump needs no test edit -- tests/README.md "Versions are catalog data").
+PINNED=$(sed -nE 's/^RUN glow--setup\.sh --version ([0-9.]+).*/\1/p' "$SCRIPT_DIR/../../variants/base/Dockerfile" | head -1)
 ACTUAL=$(run_coding_booth --variant base -- 'glow --version' 2>&1 | tail -1) || ACTUAL=""
-if [[ "$ACTUAL" == *"glow version 3.0.0"* ]]; then
+if [[ -n "$PINNED" && "$ACTUAL" == *"glow version ${PINNED}"* ]]; then
   print_test_result "true" "$0" "2" "glow reports the pinned version ($ACTUAL)"
 else
   print_test_result "false" "$0" "2" "glow reports the pinned version"
-  echo "  Got: ${ACTUAL:-<empty — the booth did not run>} (want 'glow version 3.0.0')"
+  echo "  Got: ${ACTUAL:-<empty — the booth did not run>} (want 'glow version ${PINNED:-<no pin found in variants/base/Dockerfile>}')"
   FAILED=$((FAILED + 1))
 fi
 

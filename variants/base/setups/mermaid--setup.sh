@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.2.0
+# cb-version: 1.3.0
 
 set -Eeuo pipefail
 trap 'echo "❌ Error on line $LINENO"; exit 1' ERR
@@ -13,12 +13,12 @@ Usage:
   $0 [VERSION] [PORT]
 
 Arguments:
-  VERSION  Mermaid CLI version (default: 11.17.1)
+  VERSION  Mermaid CLI version (default: 12.2.0)
   PORT     Port for the Mermaid live editor (default: 20700)
 
 Examples:
   $0                    # install with defaults
-  $0 11.17.1 20700       # specific version and port
+  $0 12.2.0 20700       # specific version and port
 
 Notes:
 - Installs Node.js (if not present), Mermaid CLI (mmdc), and Mermaid Live Editor
@@ -42,7 +42,7 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 fi
 
 # ---- defaults / args ----
-MERMAID_VERSION="${1:-11.17.1}"
+MERMAID_VERSION="${1:-12.2.0}"
 MERMAID_PORT="${2:-20700}"
 MERMAID_DIR="/opt/mermaid"
 
@@ -56,10 +56,10 @@ else
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   if [[ -x "$SETUPS_DIR/nodejs--setup.sh" ]]; then
     echo "• Installing Node.js ..."
-    "$SETUPS_DIR/nodejs--setup.sh" 20
+    "$SETUPS_DIR/nodejs--setup.sh" 26
   elif [[ -x "$SCRIPT_DIR/nodejs--setup.sh" ]]; then
     echo "• Installing Node.js ..."
-    "$SCRIPT_DIR/nodejs--setup.sh" 20
+    "$SCRIPT_DIR/nodejs--setup.sh" 26
   else
     echo "❌ nodejs--setup.sh not found"
     exit 1

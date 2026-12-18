@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.0
+# cb-version: 0.2.0
 
 # lean--setup.sh — Install Lean 4 (via elan, its toolchain manager) at BUILD time.
 # EXPERIMENTAL: new, not yet battle-tested.
@@ -37,7 +37,7 @@ USAGE
 HOME=/root
 
 REQ_VER="stable"
-ELAN_VERSION="4.2.4"
+ELAN_VERSION="4.5.0"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --version)      shift; REQ_VER="${1:-stable}"; shift ;;
