@@ -36,3 +36,8 @@ codingbooth\.io/tour(/|$)
 # dev.gnupg.org (GnuPG's Phabricator bug tracker) has outages that fail CI. The
 # T8469 ticket cited by the vendored gnupg-patches is stable; skip the host.
 ^https?://dev\.gnupg\.org/
+
+# Draft posts and docs hold placeholder links until the real target exists
+# (e.g. https://www.youtube.com/TODO-YOUTUBE-URL in an unpublished blog draft).
+# Skip any URL whose path or host part starts with TODO-.
+[/.]TODO-
