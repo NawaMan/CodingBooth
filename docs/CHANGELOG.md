@@ -4,6 +4,8 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+## 0.86.0
+
 - **Redis installs again.** Redis moved its apt signing key on 2026-12-16; the old
   `https://packages.redis.io/gpg` answers 403, so `setup redis` failed. It now fetches
   `https://packages.redis.io/keys/deb`.
