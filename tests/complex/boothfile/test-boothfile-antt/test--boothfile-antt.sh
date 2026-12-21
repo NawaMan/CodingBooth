@@ -37,7 +37,14 @@ antt-core --show demo.total /tmp/antt-cache >/tmp/core.txt 2>&1 && echo CORE-REC
 cd /home/coder/code/wrong && antt check --no-cache src >/tmp/bad.txt 2>&1; echo WRONG-EXIT=$?
 test -s /home/coder/.claude/skills/antt/SKILL.md && grep -q /opt/antt-current/lib /home/coder/.claude/skills/antt/SKILL.md && echo SKILL-PRESENT
 '
-ACTUAL=$(run_coding_booth --silence-build -- bash -c "$RUN_SCRIPT" 2>/dev/null) || ACTUAL=""
+ERRLOG="$(mktemp)"
+ACTUAL=$(run_coding_booth --silence-build -- bash -c "$RUN_SCRIPT" 2>"$ERRLOG") || ACTUAL=""
+if [[ -z "$ACTUAL" ]]; then
+    # No output at all: the booth never ran (an image build that failed, say). Show why.
+    echo "  The booth printed nothing; the end of its stderr:"
+    tail -15 "$ERRLOG" | sed 's/^/    /'
+fi
+rm -f "$ERRLOG"
 
 check() {
     local n="$1" pattern="$2" ok="$3" bad="$4"
