@@ -1,0 +1,8 @@
+"""rattle-example: a Rattle crate in its own Bazel module, as Rattle's tests/outside shows."""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    # Cloned and built by `rattle-bootstrap`, in the booth-cache-rattle volume.
+    path = "/opt/rattle/src/rattle",
+)

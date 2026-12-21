@@ -805,6 +805,42 @@ Run `lake build` once first: the server starts `lake serve` in the project.
 - **Lean 3.** It is no longer maintained, since the community moved to Lean 4. The catalog does not
   offer it.
 
+### Rattle and AnTT (experimental, x86-64 only)
+
+[Rattle](https://github.com/anthropics/rattle) is Anthropic's research-preview language: Rust-like
+code with `requires`/`ensures` contracts, proved when it builds, down to the x86 executable. Its
+contracts and proofs are written in **AnTT**, a cubical type theory with Agda-like syntax.
+Upstream calls both "not maintained" and "not security audited". Both run only on x86-64
+Linux, so on arm64 the setups warn and skip (`unsupported-arch`).
+
+| Selection | Does |
+| --- | --- |
+| `antt` (`antt:<YYYY.MM.DD>-<commit>`) | prebuilt `antt` and `antt-core`, the standard library, docs and grammars in `/opt/antt-current` |
+| `antt+skills` | the upstream `antt` agent skill in `~/.claude/skills/antt` |
+| `rattle` (`rattle:<full commit>`) | Bazelisk as `bazel`, gcc, git, `rattle-bootstrap` and `rattle`; mounts the `booth-cache-rattle` volume at `/opt/rattle` |
+| `rattle+skills` | the upstream `rattle` and `antt` agent skills in `~/.claude/skills` |
+
+Upstream publishes no releases or tags, so a version is a commit. AnTT comes from
+CodingBoothPrebuilt (`tools=antt`) and is never compiled. An AnTT project mounts the library by
+its path: `{"name": "demo", "mounts": {"std": "/opt/antt-current/lib"}}`.
+
+**There is no Rattle compiler to download.** It comes only from Rattle's self-hosting bootstrap,
+which takes 4 to 6 hours on 12 cores with 32 GiB of memory. That is too much for an image build
+and for CodingBoothPrebuilt's runners. Instead, `rattle-bootstrap` runs it in the booth when you
+ask. It clones the pinned commit into `/opt/rattle/src`, installs the Rust toolchain AnTT pins
+into `/opt/rattle`, and builds `/opt/rattle/src/rattle/build/rattle`. `/opt/rattle` is the
+machine-wide docker volume `booth-cache-rattle`, which also holds Bazel's caches (through
+`/etc/bazel.bazelrc`) and the Bazel that Bazelisk downloads. The build therefore happens once per
+machine, and every later booth and project reuses it. `rattle-bootstrap --from
+/opt/rattle/src/rattle/build/rattle --force` rebuilds from an existing compiler (about
+45 minutes). `docker volume rm booth-cache-rattle` starts over. A project is a Bazel module with
+`local_path_override(module_name = "rattle", path = "/opt/rattle/src/rattle")`; see
+`examples/booths/rattle-example`. AnTT is tested by
+`tests/complex/boothfile/test-boothfile-antt`.
+
+**Left out, on purpose:** arm64; a compiler in the image; Rattle's x86 processor model; and the
+multi-GB AnTT translation of Mathlib.
+
 ---
 
 ## What Gets Generated

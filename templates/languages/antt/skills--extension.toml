@@ -1,0 +1,16 @@
+cb-version = "0.1.0"
+display-name = "AnTT Agent Skill (for Claude Code)"
+display-disc = "The upstream antt skill: how to write, check and fix AnTT proofs"
+display-detail = """Adds the agent skill that ships with AnTT (anthropics/rattle, skills/antt) to \
+~/.claude/skills/antt, with a note on where AnTT lives in the booth. It teaches an agent the \
+project file, the check loop, the syntax that differs from Lean and Agda, and how to read a \
+goal. Copied in on every start from the image's AnTT, so it always matches it. Pairs with the \
+claude-code template; other agents can read /opt/antt-current/skills/antt/SKILL.md."""
+display-order = 50
+auto-select = false
+tags = ["antt", "skill", "ai", "agent", "claude"]
+
+[segments]
+"Boothfile--70" = """
+setup antt-skills
+"""

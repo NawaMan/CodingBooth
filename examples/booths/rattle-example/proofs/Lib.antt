@@ -1,0 +1,15 @@
+-- The proofs of the contracts in src/. `needs.max-needs` is the record of max's goals that the
+-- compiler generates; this fills it in. Change `≡ specs.larger x y` in src/main.rt to a false
+-- claim and the build fails here.
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.largest.crate.needs as needs
+from std.Logic use inl, inr
+
+-- Tries every goal not proved below.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }

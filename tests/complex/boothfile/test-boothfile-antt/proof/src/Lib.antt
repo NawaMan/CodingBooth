@@ -1,0 +1,19 @@
+-- AnTT's README example: unordered bags of naturals, and a sum that respects the order not
+-- mattering (the swap path constructor), checked down to a concrete total.
+from std.Nat use add_left_comm, zero, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+infixr 5 ◌∷◌
+data Bag : Type 0 where
+  [] : Bag
+  ◌∷◌ : ℕ → Bag → Bag
+  swap : (x y : ℕ) (xs : Bag) → x ∷ y ∷ xs ≡ y ∷ x ∷ xs
+
+sum : Bag → ℕ
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+sum (swap x y xs i) = add_left_comm x y (sum xs) i
+
+total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
+unfolding sum
+total = refl

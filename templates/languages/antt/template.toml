@@ -1,0 +1,42 @@
+cb-version = "0.1.0"
+display-name = "AnTT [experimental]"
+display-disc = "Experimental — AnTT, the proof assistant of Anthropic's Rattle (x86-64 only)"
+display-detail = """EXPERIMENTAL — a research preview upstream ("not maintained", "not security \
+audited"); expect rough edges. AnTT is a proof assistant implementing Cartesian cubical type \
+theory, with Agda-like syntax, built for proofs that AI agents write; Rattle's contracts and \
+proofs are written in it. Installs a prebuilt antt and antt-core (the slow, verified kernel \
+for rechecking), the standard library, the primer and references, and the editor grammars to \
+/opt/antt-current. A project mounts the library by path in its antt-project.json: \
+{"name": "demo", "mounts": {"std": "/opt/antt-current/lib"}}. `antt lsp` is a language server.
+
+Upstream publishes no releases, so a version names a commit of anthropics/rattle \
+(<commit date>-<short commit>), and only commits prebuilt by CodingBoothPrebuilt install: it is \
+never compiled. Mathlib's AnTT translation (multi-GB) is not included. For the Rattle \
+language itself, select rattle."""
+display-order = 79
+tags = [
+    "antt",
+    "rattle",
+    "theorem-prover",
+    "proof",
+    "type-theory",
+    "cubical",
+    "experimental",
+]
+
+unsupported-arch = ["arm64"]
+unsupported-arch-note = """\
+AnTT has been tested on x86-64 Linux only, and Rattle, the language it serves, runs on \
+x86-64 alone, so there is no arm64 build. On Apple Silicon the booth still builds — the setup \
+warns and skips — but AnTT will not be in it.
+
+Use "lean" instead for proofs on arm64 (Lean 4 with Mathlib), or an x86-64 machine for AnTT."""
+
+[params.ANTT_VERSION]
+default = "2026.12.17-3237c14"
+suggests = ["2026.12.17-3237c14"]
+
+[segments]
+Boothfile = """
+setup antt --version ${ANTT_VERSION}
+"""
