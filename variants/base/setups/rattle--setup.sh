@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.0
+# cb-version: 0.1.1
 
 # rattle--setup.sh — Prepare a booth for Rattle (anthropics/rattle), Anthropic's verified
 # Rust-like language: Bazelisk as `bazel`, gcc and git, plus `rattle-bootstrap`, which fetches
@@ -128,7 +128,7 @@ set -euo pipefail
 ROOT=/opt/rattle
 SRC=$ROOT/src
 WANT=$(cat /etc/rattle/commit)
-FORCE=0; FETCH_ONLY=0; FROM=""
+FORCE=0; FETCH_ONLY=0; FROM=""; CHECK=0
 
 usage() {
   cat <<USAGE
@@ -140,6 +140,7 @@ Usage: rattle-bootstrap [--fetch-only] [--force] [--from <compiler>]
   --fetch-only      clone (or move to the pinned commit) and install the Rust toolchain; no build.
   --force           build again even if a compiler exists (e.g. after moving to a new commit).
   --from <compiler> rebuild from an existing compiler, as ./bootstrap.sh <compiler> (~45 min).
+  --check           exit 0 if the compiler is built; otherwise say how to build it and exit 1.
 
 The log is $ROOT/bootstrap.log. Every booth that mounts the booth-cache-rattle volume
 shares the result; only one bootstrap runs at a time.
@@ -150,11 +151,25 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --force)      FORCE=1; shift ;;
     --fetch-only) FETCH_ONLY=1; shift ;;
+    --check)      CHECK=1; shift ;;
     --from)       shift; FROM="$(realpath "${1:?--from needs a compiler}")"; shift ;;
     -h|--help)    usage; exit 0 ;;
     *) echo "❌ Unknown arg: $1" >&2; usage; exit 2 ;;
   esac
 done
+
+if (( CHECK )); then
+  if [[ -x "$SRC/rattle/build/rattle" ]]; then
+    echo "✅ Rattle is built: $SRC/rattle/build/rattle"
+    exit 0
+  fi
+  if flock -n "$ROOT/.bootstrap.lock" true 2>/dev/null || [[ ! -e "$ROOT/.bootstrap.lock" ]]; then
+    echo "❌ Rattle is not built yet. Run rattle-bootstrap (or \`just bootstrap\`) once: 4-6 hours, 32 GiB." >&2
+  else
+    echo "❌ Rattle is still bootstrapping (in this or another booth); see $ROOT/bootstrap.log." >&2
+  fi
+  exit 1
+fi
 
 grep -qw avx2 /proc/cpuinfo || { echo "❌ This CPU has no AVX2, which Rattle requires." >&2; exit 1; }
 mem_gib=$(( $(awk '/^MemTotal:/ {print $2}' /proc/meminfo) / 1024 / 1024 ))

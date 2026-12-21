@@ -306,7 +306,7 @@ setup	r-nb-kernel	1.1.0	3e1cbe149acaf390474c74508eabf1e30b636ee44c64ad905184e5c7
 setup	r-rscript	1.1.0	74bcc3dd04cda58af751c83f39c7a3d4d68b6a0cf121ac1032b3285817ba9a47	variants/base/setups/r-rscript--setup.sh
 setup	rabbitmq	1.0.0	a5e324a05d784123c249be40cb9c41414329fd6ce56a4ef8fac635ec0f4522e5	variants/base/setups/rabbitmq--setup.sh
 setup	rabbitmq-start	1.0.0	bb57019f9e5c917228a3ada0d261e1be1a5d94a93effa8b19d29d4b5c1a44bbc	variants/base/setups/rabbitmq-start--setup.sh
-setup	rattle	0.1.0	f1519ebfb9980aa69d83b7c9614aa694a57e1f549b62e77a39368edfe5936974	variants/base/setups/rattle--setup.sh
+setup	rattle	0.1.1	f90bc98615b4429d1252be4524b83ddbbee6d4e46b3b3270fe0729003312a934	variants/base/setups/rattle--setup.sh
 setup	rattle-skills	0.1.0	483d0a81fcdedf848b628af55394d2c5543f95650ac33f38a332188824872a55	variants/base/setups/rattle-skills--setup.sh
 setup	react-code-extension	1.0.0	8bb6ef0bb516214b1c400b43adab0c66850b0eb3d1ea6da4cf505cf98536f21e	variants/base/setups/react-code-extension--setup.sh
 setup	redis	1.1.1	104c486292826c87b6eb7b1e821142169e1d31b556ebc29fbb88abc86c273b36	variants/base/setups/redis--setup.sh

@@ -40,14 +40,17 @@ bootstrap:
 
 # Prove every contract and build the executable; fails if a proof does not check
 build:
+    {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel build //:largest
 
 # Prove, build and run it
 run:
+    {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel run //:largest
 
 # Recheck only what changed and print each open goal (fast loop while writing proofs)
 dev:
+    {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel run //:largest.dev
 
 # Open a shell in this project's booth, starting it if needed.
