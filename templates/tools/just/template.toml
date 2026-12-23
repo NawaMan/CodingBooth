@@ -1,4 +1,4 @@
-cb-version = "1.2.0"
+cb-version = "1.3.0"
 display-name = "just"
 primary = true
 display-disc = "Command runner for project-scoped recipes (Justfile)"
@@ -16,7 +16,7 @@ tags = [
 
 [params.JUST_VERSION]
 default = "latest"
-suggests = ["latest", "1.59.0"]
+suggests = ["latest", "1.60.0", "1.59.0"]
 
 [segments]
 Boothfile = """

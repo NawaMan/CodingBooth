@@ -4,6 +4,11 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Catalog version pins refreshed for 0.87.0.** New defaults: Obsidian 1.16.2, Freelens 2.2.0,
+  sccache 0.22.0, Mojo 1.3.0, protoc-gen-grpc-java 1.86.0, CloudBeaver 26.3.1. New fallbacks (used
+  when `latest` cannot be resolved): just 1.60.0, Orca 1.4.320, ThinkRail 0.6.0, Floci 1.1.4,
+  Appwrite CLI 29.0.1, cloudflared 2026.12.2, Fresh 0.5.13, Clojure 1.12.8.1691. Newer `suggests`
+  for Flutter, Lean, DBeaver, Playwright and npm.
 - **Rattle and AnTT, experimental and x86-64 only.** Anthropic's research-preview verified
   language and its proof assistant are now in the catalog. `antt` installs a prebuilt AnTT
   (checker, slow-kernel rechecker, standard library and docs) from CodingBoothPrebuilt. `rattle`
