@@ -1,9 +1,12 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select rattle
+# Configured by: booth config --no-tui --overwrite --select rattle+skills/antt
 
 env APT_SNAPSHOT=20261210T000000Z
 
+arg ANTT_VERSION=2026.12.17-3237c14
 arg RATTLE_COMMIT=3237c1496bb7566637d2bacf51c67d8c984d4e56
 
+setup antt --version ${ANTT_VERSION}
 env BAZELISK_HOME=/opt/rattle/cache/bazelisk
 setup rattle --commit ${RATTLE_COMMIT}
+setup rattle-skills

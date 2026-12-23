@@ -3,10 +3,11 @@
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 
-# Heavy: the first run bootstraps the Rattle compiler into the booth-cache-rattle volume
-# (4-6 hours on 12 cores, 32 GiB of memory); later runs find it built. Then the first build
-# checks Rattle's standard library (about 5 minutes). Skipped by a default example run; run
-# it with --example rattle-example.
+# Heavy: the AnTT tests (001-003) take seconds, but 004 bootstraps the Rattle compiler into the
+# booth-cache-rattle volume on its first run (4-6 hours on 12 cores, 32 GiB of memory; later
+# runs find it built). Then the first build checks Rattle's standard library (about 5 minutes),
+# and 007 builds Rattle's own verified compiler, exprc (about a minute here). Skipped by a
+# default example run; run it with --example rattle-example.
 
 set -euo pipefail
 

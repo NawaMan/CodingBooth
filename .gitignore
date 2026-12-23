@@ -271,3 +271,5 @@ cli/src/pkg/boothinit/cache/embedded/templates.zip
 # Bazel output links and lock of a Bazel module example (rattle-example)
 examples/booths/*/bazel-*
 examples/booths/*/MODULE.bazel.lock
+# What `just compile` in rattle-example writes: an executable made by Rattle's verified exprc
+examples/booths/rattle-example/out/

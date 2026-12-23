@@ -835,9 +835,9 @@ machine, and every later booth and project reuses it. `rattle-bootstrap --from
 /opt/rattle/src/rattle/build/rattle --force` rebuilds from an existing compiler (about
 45 minutes). `docker volume rm booth-cache-rattle` starts over. A project is a Bazel module with
 `local_path_override(module_name = "rattle", path = "/opt/rattle/src/rattle")`; see
-`examples/booths/rattle-example`. For AnTT on its own, `examples/booths/antt-example` has proofs
-by induction, a higher inductive type, a hole to fill and a refused false statement; AnTT is also
-tested by `tests/complex/boothfile/test-boothfile-antt`.
+`examples/booths/rattle-example`, which also has AnTT proofs on their own (they need no compiler
+build) and builds Rattle's own verified compiler, `exprc`. AnTT is also tested by
+`tests/complex/boothfile/test-boothfile-antt`.
 
 **Left out, on purpose:** arm64; a compiler in the image; Rattle's x86 processor model; and the
 multi-GB AnTT translation of Mathlib.

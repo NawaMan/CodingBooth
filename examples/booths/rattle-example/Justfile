@@ -7,9 +7,7 @@
 #                     this project's booth, starting one first if none is running
 #                     (and stopping it again after). Inside the booth: as is.
 #                     Inside another project's booth (a parent folder's, say):
-#                     refused, as that booth lacks this project's tools. On a
-#                     machine set up by `booth prepare` (CB_TARGET gha or host):
-#                     as is, since the machine has the booth's tools.
+#                     refused, as that booth lacks this project's tools.
 #   {{run-on-host}}   On the host: as is. Inside the booth: refused, for lines that
 #                     drive the booth from outside (./booth ...).
 #
@@ -34,24 +32,64 @@ run-on-host  := if env("BOOTH_CONTAINER_NAME", "") == "" { "" } else { "echo 'ju
 default:
     @just --list
 
+# ── 1. AnTT on its own: proofs, no program (works at once; no compiler build) ──────────────────
+
+# Check every proof in antt/src (exit 0 only when no hole and no error is left)
+[group('1 antt')]
+check:
+    {{run-in-booth}} bash -c 'cd antt && antt check src'
+
+# Check antt/src from scratch, then recheck every proof with antt-core, AnTT's small, slow kernel
+[group('1 antt')]
+recheck:
+    {{run-in-booth}} bash -c 'cd antt && d=$(mktemp -d) && ANTT_CACHE_DIR=$d antt check src && antt-core $d; s=$?; rm -rf "$d"; exit $s'
+
+# Print one proof as the kernel sees it, and the axioms it rests on (`just show example.Bag.total`)
+[group('1 antt')]
+show name="example.Lists.reverse-reverse":
+    {{run-in-booth}} bash -c 'cd antt && d=$(mktemp -d) && ANTT_CACHE_DIR=$d antt check src >/dev/null && antt-core --show {{ name }} $d; s=$?; rm -rf "$d"; exit $s'
+
+# The unfinished proof in antt/todo: print the goal its hole ?step must prove
+[group('1 antt')]
+todo:
+    {{run-in-booth}} bash -c 'cd antt/todo && antt check --allow-holes src/Lib.antt'
+
+# The false statement in antt/wrong (2 + 2 ≡ 5): AnTT refuses it, and this recipe fails
+[group('1 antt')]
+wrong:
+    {{run-in-booth}} bash -c 'cd antt/wrong && antt check src'
+
+# ── 2. Rattle: a program whose contract is proved when it builds ────────────────────────────────
+
 # Build the Rattle compiler, once per machine (4-6 hours, 32 GiB; kept in the booth-cache-rattle volume)
+[group('2 rattle')]
 bootstrap:
     {{run-in-booth}} rattle-bootstrap
 
-# Prove every contract and build the executable; fails if a proof does not check
+# Prove max's contract and build the executable; fails if a proof does not check
+[group('2 rattle')]
 build:
     {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel build //:largest
 
-# Prove, build and run it
+# Prove, build and run it: max(3, 7) = 7, max(200, 9) = 200
+[group('2 rattle')]
 run:
     {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel run //:largest
 
 # Recheck only what changed and print each open goal (fast loop while writing proofs)
+[group('2 rattle')]
 dev:
     {{run-in-booth}} rattle-bootstrap --check
     {{run-in-booth}} bazel run //:largest.dev
+
+# ── 3. Rattle's own example: a compiler proved correct down to the x86 executable ───────────────
+
+# Compile an expression with Rattle's verified exprc into out/program, and run it (`just compile '6 7 mul'`)
+[group('3 exprc')]
+compile expr="1 2 add 7 mul neg":
+    {{run-in-booth}} ./compile.sh {{ quote(expr) }}
 
 # Open a shell in this project's booth, starting it if needed.
 shell:

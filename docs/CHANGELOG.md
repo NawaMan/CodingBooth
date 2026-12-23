@@ -10,8 +10,8 @@ This file contains a list of changes for each released version.
   sets a booth up for Rattle: Bazelisk, gcc and `rattle-bootstrap`. That command builds the
   compiler once per machine, on request (4 to 6 hours, 32 GiB, since upstream ships no binary),
   into the shared volume `booth-cache-rattle`. `antt+skills` and `rattle+skills` add the upstream
-  agent skills for Claude Code. See `examples/booths/rattle-example`,
-  `examples/booths/antt-example` and [BOOTH_CONFIG.md](BOOTH_CONFIG.md#rattle-and-antt-experimental-x86-64-only).
+  agent skills for Claude Code. See `examples/booths/rattle-example` (AnTT proofs, a
+  proved Rattle program, and Rattle's own verified compiler) and [BOOTH_CONFIG.md](BOOTH_CONFIG.md#rattle-and-antt-experimental-x86-64-only).
 
 ## 0.86.0
 

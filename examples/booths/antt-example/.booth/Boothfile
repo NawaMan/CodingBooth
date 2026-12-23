@@ -1,9 +1,0 @@
-# syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select antt+skills
-
-env APT_SNAPSHOT=20261210T000000Z
-
-arg ANTT_VERSION=2026.12.17-3237c14
-
-setup antt --version ${ANTT_VERSION}
-setup antt-skills
