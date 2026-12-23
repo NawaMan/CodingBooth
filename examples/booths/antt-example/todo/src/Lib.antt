@@ -1,0 +1,18 @@
+-- An unfinished proof. `?step` is a hole: `antt check --allow-holes` prints what is known there
+-- and what the hole must still prove. That is how a proof gets written, one step at a time.
+from std.Path use refl, ap, ◌≡◌
+
+data N : Type 0 where
+  zero : N
+  succ : N → N
+
+-- add recurses on its first argument, so `add zero n` computes to n, but `add n zero` does not.
+add : N → N → N
+add zero m = m
+add (succ n) m = succ (add n m)
+
+add-zero : (n : N) → add n zero ≡ n
+unfolding add
+add-zero zero = refl
+add-zero (succ n) = ?step
+-- One answer: replace ?step with  ap succ (add-zero n)

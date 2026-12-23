@@ -1,0 +1,3 @@
+-- antt-example: the root module. Each `mod` line names a file of src/ that this project checks.
+mod Lists
+mod Bag

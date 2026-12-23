@@ -1,0 +1,50 @@
+-- Lists, written from scratch: append, reverse, and proofs that reversing twice gives the list back.
+-- Each proof is a term; `antt check` accepts the file only when every term has its stated type.
+from std.Nat use ℕ
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+
+infixr 5 ◌∷◌
+
+pub data List (A : Type 0) : Type 0 where
+  [] : List A
+  ◌∷◌ : A → List A → List A
+
+mod _ {A : Type 0} where
+  infixr 5 ◌++◌
+  pub ◌++◌ : List A → List A → List A
+  [] ++ ys = ys
+  (x ∷ xs) ++ ys = x ∷ (xs ++ ys)
+
+  pub reverse : List A → List A
+  reverse [] = []
+  reverse (x ∷ xs) = reverse xs ++ (x ∷ [])
+
+  -- [] is a unit on the right too; this one needs induction, as ++ matches its left argument.
+  pub append-nil : (xs : List A) → xs ++ [] ≡ xs
+  unfolding ◌++◌
+  append-nil [] = refl
+  append-nil (x ∷ xs) = ap (λ (t : List A). x ∷ t) (append-nil xs)
+
+  pub append-assoc : (xs ys zs : List A) → (xs ++ ys) ++ zs ≡ xs ++ (ys ++ zs)
+  unfolding ◌++◌
+  append-assoc [] ys zs = refl
+  append-assoc (x ∷ xs) ys zs = ap (λ (t : List A). x ∷ t) (append-assoc xs ys zs)
+
+  pub reverse-append : (xs ys : List A) → reverse (xs ++ ys) ≡ reverse ys ++ reverse xs
+  unfolding ◌++◌ reverse
+  reverse-append [] ys = sym (append-nil (reverse ys))
+  reverse-append (x ∷ xs) ys =
+      ap (λ (t : List A). t ++ (x ∷ [])) (reverse-append xs ys)
+      ∙ append-assoc (reverse ys) (reverse xs) (x ∷ [])
+
+  pub reverse-reverse : (xs : List A) → reverse (reverse xs) ≡ xs
+  unfolding ◌++◌ reverse
+  reverse-reverse [] = refl
+  reverse-reverse (x ∷ xs) =
+      reverse-append (reverse xs) (x ∷ [])
+      ∙ ap (λ (t : List A). x ∷ t) (reverse-reverse xs)
+
+-- And at a concrete list, the checker just computes.
+pub example : reverse {A = ℕ} (1 ∷ 2 ∷ 3 ∷ []) ≡ (3 ∷ 2 ∷ 1 ∷ [])
+unfolding ◌++◌ reverse
+example = refl

@@ -1,0 +1,21 @@
+-- Bags of naturals: lists where the order does not matter. The `swap` constructor is a path, an
+-- equation built into the type, so every function out of Bag must respect it. That is what makes
+-- AnTT cubical: here `sum` gives the swap clause the proof that swapping two numbers keeps the sum.
+-- (AnTT's own README example.)
+from std.Nat use add_left_comm, zero, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+infixr 5 ◌∷◌
+pub data Bag : Type 0 where
+  [] : Bag
+  ◌∷◌ : ℕ → Bag → Bag
+  swap : (x y : ℕ) (xs : Bag) → x ∷ y ∷ xs ≡ y ∷ x ∷ xs
+
+pub sum : Bag → ℕ
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+sum (swap x y xs i) = add_left_comm x y (sum xs) i
+
+pub total : sum (7 ∷ 8 ∷ 9 ∷ []) ≡ 24
+unfolding sum
+total = refl

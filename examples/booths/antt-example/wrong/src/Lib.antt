@@ -1,0 +1,6 @@
+-- A false statement: 2 + 2 is not 5. No term has this type, so `antt check` refuses it (exit 1).
+from std.Nat use ◌+◌
+from std.Path use refl, ◌≡◌
+
+pub five : 2 + 2 ≡ 5
+five = refl
