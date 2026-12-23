@@ -17,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"text/tabwriter"
+	"time"
 
 	"github.com/nawaman/codingbooth/src/pkg/appctx"
 	"github.com/nawaman/codingbooth/src/pkg/docker"
@@ -377,16 +378,41 @@ func Stop(args []string, stderr io.Writer) error {
 		return nil
 	}
 
-	if err := docker.Docker(docker.DockerFlags{Silent: false, Engine: engine}, "rm", ilist.NewList(ilist.NewList(target.Name))); err != nil {
-		// Container may have been auto-removed between the existence check and
-		// the rm call. If it is gone now, treat the stop as successful.
-		gone, existsErr := containerExists(target.Name, docker.DockerFlags{Engine: engine})
-		if existsErr == nil && !gone {
+	// A --rm booth is being removed by the engine itself once it stops, so this rm
+	// races it: it fails with "No such container" or "removal ... already in
+	// progress" when the engine gets there first. Run it silently, and count it a
+	// success when the container goes; only a container that stays gets a loud
+	// second try, so a real failure still shows the engine's message.
+	rmArgs := ilist.NewList(ilist.NewList(target.Name))
+	if err := docker.Docker(docker.DockerFlags{Silent: true, Engine: engine}, "rm", rmArgs); err != nil {
+		if waitContainerGone(target.Name, engine, stopRemoveWait) {
 			return nil
 		}
-		return commandExit(1, fmt.Sprintf("Error: failed to remove non-keep-alive container %q: %v", target.Name, err))
+		if err := docker.Docker(docker.DockerFlags{Silent: false, Engine: engine}, "rm", rmArgs); err != nil {
+			return commandExit(1, fmt.Sprintf("Error: failed to remove non-keep-alive container %q: %v", target.Name, err))
+		}
 	}
 	return nil
+}
+
+// stopRemoveWait is how long Stop waits for the engine's own --rm removal to
+// finish before it treats a failed `rm` as a real failure.
+const stopRemoveWait = 10 * time.Second
+
+// waitContainerGone polls until the container no longer exists, for up to
+// timeout, and reports whether it went.
+func waitContainerGone(name, engine string, timeout time.Duration) bool {
+	deadline := time.Now().Add(timeout)
+	for {
+		exists, err := containerExists(name, docker.DockerFlags{Engine: engine})
+		if err == nil && !exists {
+			return true
+		}
+		if time.Now().After(deadline) {
+			return false
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
 }
 
 // restartTimeoutFlag is the stop-wait flag of `<engine> restart`: podman takes
