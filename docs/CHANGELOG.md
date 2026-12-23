@@ -12,6 +12,11 @@ This file contains a list of changes for each released version.
   into the shared volume `booth-cache-rattle`. `antt+skills` and `rattle+skills` add the upstream
   agent skills for Claude Code. See `examples/booths/rattle-example` (AnTT proofs, a
   proved Rattle program, and Rattle's own verified compiler) and [BOOTH_CONFIG.md](BOOTH_CONFIG.md#rattle-and-antt-experimental-x86-64-only).
+- **No more `Error response from daemon: No such container` when a booth stops.** `booth stop`
+  (and `booth exec --run`, which stops the booth it started) raced Docker's own removal of the
+  stopped `--rm` container, and printed Docker's error when Docker won, often after a slow stop such
+  as one with a Bazel server running. Nothing had failed. It now waits for that removal instead,
+  and shows an error only if the container is still there.
 
 ## 0.86.0
 
