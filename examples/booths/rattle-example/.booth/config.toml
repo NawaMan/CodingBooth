@@ -1,0 +1,4 @@
+# Configured by: booth config --no-tui --overwrite --select rattle+skills/antt
+
+
+run-args = ["-v", "booth-cache-rattle:/opt/rattle"]

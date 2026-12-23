@@ -102,7 +102,9 @@ declare -a FILTER_EXAMPLES=()
 # list is only consulted when no example/tag filter narrowed the run.
 # lean-mathlib-example: unpacks ~7 GB of Mathlib into its .lake/ on first run (and needs the
 # host's ~/.cache/mathlib mount). `--example lean-mathlib-example` runs it explicitly.
-declare -a DEFAULT_SKIP_EXAMPLES=(n8n-example lean-mathlib-example)
+# rattle-example: the first run bootstraps the Rattle compiler (4-6 hours, 32 GiB) into the
+# booth-cache-rattle volume. `--example rattle-example` runs it explicitly.
+declare -a DEFAULT_SKIP_EXAMPLES=(n8n-example lean-mathlib-example rattle-example)
 
 # Parse command line arguments
 while [[ $# -gt 0 ]]; do

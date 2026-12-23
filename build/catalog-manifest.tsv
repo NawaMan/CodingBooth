@@ -12,6 +12,8 @@ setup	ansible	1.0.0	4392e8f53e79968d8d81057803213691979ee181a02ba175316af9fdb826
 setup	ansible-code-extension	0.1.0	c5aadbacbe21ea42f0c3965c1e7a1bd54de4925a472757a800f98c461d5f7470	variants/base/setups/ansible-code-extension--setup.sh
 setup	ant	0.1.0	898ab4155e66d5fc0b788c20e52e525384ff0eddfe5f1ff1c482117dd4a6195d	variants/base/setups/ant--setup.sh
 setup	antigravity	1.0.0	4f2f3247caa24356b52052dcf53ad93587d45cdd8f4724012f338ff4c5a373f0	variants/base/setups/antigravity--setup.sh
+setup	antt	0.1.0	408686fc0527439f21f24c48f9237ebb0846aad4d67a02f6a72f09dc2852c766	variants/base/setups/antt--setup.sh
+setup	antt-skills	0.1.0	e320078134cdce9e02c12abe587cf67f3df3e1bf9a489a21c258f0064d937a45	variants/base/setups/antt-skills--setup.sh
 setup	apache	1.0.0	617e95ed26efe524963c5cf9a195cbf7a7131a6e70f446045a828e01d42fe72d	variants/base/setups/apache--setup.sh
 setup	appwrite-cli	0.3.0	6d6b3c6fc4fff73a75410c8bb47e42cfc796a5dddf9239083ded79c95f9e5d76	variants/base/setups/appwrite-cli--setup.sh
 setup	appwrite-server	0.4.0	c0a83e62baae224546a94fe4072b2dd5327904393f82b62728c170ec847c82bb	variants/base/setups/appwrite-server--setup.sh
@@ -304,6 +306,8 @@ setup	r-nb-kernel	1.1.0	3e1cbe149acaf390474c74508eabf1e30b636ee44c64ad905184e5c7
 setup	r-rscript	1.1.0	74bcc3dd04cda58af751c83f39c7a3d4d68b6a0cf121ac1032b3285817ba9a47	variants/base/setups/r-rscript--setup.sh
 setup	rabbitmq	1.0.0	a5e324a05d784123c249be40cb9c41414329fd6ce56a4ef8fac635ec0f4522e5	variants/base/setups/rabbitmq--setup.sh
 setup	rabbitmq-start	1.0.0	bb57019f9e5c917228a3ada0d261e1be1a5d94a93effa8b19d29d4b5c1a44bbc	variants/base/setups/rabbitmq-start--setup.sh
+setup	rattle	0.1.1	f90bc98615b4429d1252be4524b83ddbbee6d4e46b3b3270fe0729003312a934	variants/base/setups/rattle--setup.sh
+setup	rattle-skills	0.1.0	483d0a81fcdedf848b628af55394d2c5543f95650ac33f38a332188824872a55	variants/base/setups/rattle-skills--setup.sh
 setup	react-code-extension	1.0.0	8bb6ef0bb516214b1c400b43adab0c66850b0eb3d1ea6da4cf505cf98536f21e	variants/base/setups/react-code-extension--setup.sh
 setup	redis	1.1.1	104c486292826c87b6eb7b1e821142169e1d31b556ebc29fbb88abc86c273b36	variants/base/setups/redis--setup.sh
 setup	remotion	1.0.0	fc59662c620d12e0808051db5456c7b360bfd6aba90d5b66bb79165fdd547f0f	variants/base/setups/remotion--setup.sh
@@ -443,6 +447,7 @@ template	android-sdk	0.1.0	f194b7dcd13e80241455c5cebeaad4ad8009e9df9eec778cdbcb8
 template	angular	0.1.0	f6a0762d4aa4d9e570d5356758e401436176c76d342ac5b0afb4e65d7adcbc98	templates/frameworks/angular/template.toml
 template	ansible	1.0.0	94215bf0dc214351b6474bd893406eabd2356adb7d9b310a9c9b2b54613de695	templates/tools/ansible/template.toml
 template	antigravity	1.0.0	28f8aaa3db7f6b2233e1b0104209a97ac32e8cf5a73761ae79c265cd9eea278f	templates/ai-tools/antigravity/template.toml
+template	antt	0.1.0	8a0b89c2b611221d3fc4d931865fe8fbeb8f5054e1a27d292279de022397ca91	templates/languages/antt/template.toml
 template	apache	1.0.0	b9f0d00ad3ff5f770177661cf4a2022603f410f88e0704da261bac53d40f87dc	templates/tools/apache/template.toml
 template	appwrite-cli	0.3.0	a30860ed718d04af715129fb6c8511c32dd8e622aadda20acb80de1de8e734c0	templates/tools/appwrite-cli/template.toml
 template	appwrite-server	0.4.0	4603fce49b4e047d490073d44d8799a58fce49e7644950bd620470be29eb6ead	templates/tools/appwrite-server/template.toml
@@ -613,6 +618,7 @@ template	pycharm	1.0.0	fce6bf6b03601f0e8618b6f519961351f97547b57320d1f248d13aba3
 template	python	1.4.0	0417a2a7cde2cd731ce981c6c25631d686129910fd926d2b2c799162b3f9083d	templates/languages/python/template.toml
 template	r	1.0.0	2eb580f5013744ee35ea4718fe25cb8be3ec55aae1b40fb34e4572b6b01ab78f	templates/languages/r/template.toml
 template	rabbitmq	2.0.0	2cb26d93d9230c5c534b30a18aea5a30bb2c05e3e2c2688a144c335d5a624d9e	templates/middlewares/rabbitmq/template.toml
+template	rattle	0.1.0	a9d773b7b655f62069d8b76c81792ac67eda4e37fcc2258310ea466b3f8827fa	templates/languages/rattle/template.toml
 template	react	0.1.0	062f933af29662bb49fa653d33ee6ee96517a246f15ff0726dfd86be04f73ece	templates/frameworks/react/template.toml
 template	redis	2.0.0	bce6b7208d78be504c7b11d6e7b6c9ce0fe5184f95481a816ec6ea12fcc760b6	templates/middlewares/redis/template.toml
 template	remotion	1.0.0	f08e3a873a8f8bbe3253a7c07c480dcce7fdcea9b4fe9206a6eb7d7b9aba0830	templates/tools/remotion/template.toml
@@ -666,6 +672,7 @@ extension	android-sdk+emulator	0.1.1	57d72ea45c1781986e47bba8689287d8e6719f0fcd6
 extension	android-sdk+kvm	0.2.0	5a292bee50f92ea8d1d090d2050c2a232f3f3bfc8a8bad066792106995ec8c3a	templates/tools/android-sdk/kvm--extension.toml
 extension	ansible+vscode-ext	0.1.0	c447f128b6a692ffed8abfdb1192dcbe2f4dd1301fc5bebfb9520d07064a87c6	templates/tools/ansible/vscode-ext--extension.toml
 extension	antigravity+credential	1.0.0	21339d2f9fa86934ca4763c6850551187a0de5ee58e7fdd5393f277725f589c0	templates/ai-tools/antigravity/credential--extension.toml
+extension	antt+skills	0.1.0	7f0ac21c31d93224faf241f37f60dedc2e4fad3786ccca0779e0cc70d6fbcc57	templates/languages/antt/skills--extension.toml
 extension	apache+expose	1.0.0	9494f9668668513cbebc69e92c52991cd9a30a869e5986cee086e8d93c8ff58d	templates/tools/apache/expose--extension.toml
 extension	apache+php	0.1.0	f47c27931d955312dadf14a78ab6e1d78c61c330d351102f5945364cdeb60c2a	templates/tools/apache/php--extension.toml
 extension	appwrite-cli+credential	0.1.0	c2ffb18ff2c3abb56268676b1d677d2e3974a82ce730886ecaa8da9ec06605a4	templates/tools/appwrite-cli/credential--extension.toml
@@ -982,6 +989,7 @@ extension	r+kernel	1.0.0	17a579c7c35014634d260017cbc317eced10a6c11e0ab7942e915a2
 extension	r+vscode-ext	1.0.0	a9a433d67ea22798aba58bfe20299dfa4e65a3943b98f73d38938291c516d6ea	templates/languages/r/vscode-ext--extension.toml
 extension	rabbitmq+expose	1.0.0	cb87d68012b655d17b4aa354044e7ca17f07613f5bb67cf46633b4e3c64fad13	templates/middlewares/rabbitmq/expose--extension.toml
 extension	rabbitmq+start	1.0.0	46bb9b6d620b4b1284415ea20840397c58f94d8ecb1ca3caf835b69307414a54	templates/middlewares/rabbitmq/start--extension.toml
+extension	rattle+skills	0.1.0	e8c59b2c70732c202417810ce46928f134f129d691a759a5229fd9c209b8e722	templates/languages/rattle/skills--extension.toml
 extension	redis+cli-history	1.0.0	cb226d825b04734fcb83f79d9bee46f93c0677f7566297bb12bb4c32650662d2	templates/middlewares/redis/cli-history--extension.toml
 extension	redis+expose	1.0.0	38b3193718529ab3450875949c911ff839108fca74cc3650138bf4f52cbf1f04	templates/middlewares/redis/expose--extension.toml
 extension	rescript+vscode-ext	1.0.0	6415dd45ae89d9e86cf52100b0ad6b60cb60916ff5a0d610eb530cdf628b974c	templates/languages/rescript/vscode-ext--extension.toml

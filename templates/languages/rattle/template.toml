@@ -1,0 +1,58 @@
+cb-version = "0.1.0"
+display-name = "Rattle [experimental]"
+display-disc = "Experimental — Anthropic's verified Rust-like language; compiler built once in the booth (x86-64 only)"
+display-detail = """EXPERIMENTAL — a research preview upstream ("not maintained", "not security \
+audited"). Rattle is a Rust-like language whose functions carry requires/ensures contracts \
+written in AnTT; a build proves them, down to the x86 executable. Needs x86-64 Linux with \
+AVX2, and a 32 GiB machine for the one-time build.
+
+Upstream publishes no compiler binary, so this template installs only what building and using \
+it needs: Bazelisk as bazel, gcc, git, and two commands. `rattle-bootstrap` clones \
+anthropics/rattle at a pinned commit and runs its self-hosting bootstrap — 4 to 6 hours on 12 \
+cores, 32 GiB of memory, about 10 GB of disk — when you ask, never during the image build. The \
+source, the compiler, its Rust toolchain and Bazel's caches live in the machine-wide volume \
+booth-cache-rattle (at /opt/rattle), so the build happens once per machine and every later \
+booth and project reuses it; reset it with `docker volume rm booth-cache-rattle`. `rattle` runs \
+the built compiler.
+
+A project is a Bazel module: local_path_override(module_name = "rattle", path = \
+"/opt/rattle/src/rattle"), then `bazel run //:program` proves and runs it. The first build of \
+a project checks the standard library (about 5 minutes on 12 cores)."""
+display-order = 80
+tags = [
+    "rattle",
+    "antt",
+    "rust",
+    "verification",
+    "proof",
+    "systems",
+    "bazel",
+    "experimental",
+]
+
+unsupported-arch = ["arm64"]
+unsupported-arch-note = """\
+Rattle compiles to, and runs on, x86-64 Linux only (its proofs end at a model of x86), so \
+there is nothing to install on arm64. On Apple Silicon the booth still builds — the setup \
+warns and skips — but Rattle will not be in it.
+
+Use "lean" instead for machine-checked proofs on arm64, or an x86-64 machine with AVX2 and \
+32 GiB of memory for Rattle."""
+
+# Machine-wide: the source, the compiler (a 4-6 hour build), its Rust toolchain and
+# Bazel's caches. /opt/rattle is mode 1777 in the image, and docker seeds a new volume
+# from it, so any runtime uid can write without a recursive chown at each start.
+run-args = [
+    "-v", "booth-cache-rattle:/opt/rattle",
+]
+
+[params.RATTLE_COMMIT]
+default = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+suggests = ["3237c1496bb7566637d2bacf51c67d8c984d4e56"]
+
+# Image environment, not a shell profile: `booth exec` runs with no shell.
+[segments]
+Boothfile = """
+env BAZELISK_HOME=/opt/rattle/cache/bazelisk
+setup rattle --commit ${RATTLE_COMMIT}
+"""

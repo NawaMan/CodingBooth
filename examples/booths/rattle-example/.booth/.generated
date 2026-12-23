@@ -1,0 +1,6 @@
+# Written by booth config — a fingerprint of the files it generated.
+# `booth config` compares against this to detect hand-edits before
+# overwriting them. Commit it. Delete it to have those files treated
+# as hand-written (booth config will then refuse to clobber them).
+Boothfile=sha256:dab66be73fb9f67e846e5702cb65a74741620e8732f80a49cfe64a5d0b6fa8e5
+config.toml=sha256:12f8a7d4b498967dd312ac33197baf8463b9b28c0c8fe269b239d54b6b934aaa

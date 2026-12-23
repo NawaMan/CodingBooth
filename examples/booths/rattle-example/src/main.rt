@@ -1,0 +1,15 @@
+//! The larger of two numbers, with a contract that says so, proved when it builds.
+
+/// Its contract: the result is `specs.larger x y` (specs/Lib.antt). proofs/Lib.antt proves it.
+#[total]
+fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+#[unconfined]
+fn main() {
+    println!("max(3, 7) = {}", max(3, 7));
+    println!("max(200, 9) = {}", max(200, 9));
+}

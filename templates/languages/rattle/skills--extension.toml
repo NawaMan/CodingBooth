@@ -1,0 +1,16 @@
+cb-version = "0.1.0"
+display-name = "Rattle Agent Skills (for Claude Code)"
+display-disc = "The upstream rattle and antt skills: write, prove and speed up Rattle programs"
+display-detail = """Adds the two agent skills that ship with Rattle (anthropics/rattle, skills/rattle \
+and skills/antt), from the pinned commit, to ~/.claude/skills, with a note on where Rattle \
+lives in the booth. They teach an agent the prove loop (`bazel run //PACKAGE:NAME.dev`), how \
+to read an open goal, loop invariants, and AnTT's syntax. Copied in on every start. Pairs \
+with the claude-code template. If antt+skills is also selected, its antt skill is kept."""
+display-order = 50
+auto-select = false
+tags = ["rattle", "antt", "skill", "ai", "agent", "claude"]
+
+[segments]
+"Boothfile--70" = """
+setup rattle-skills
+"""

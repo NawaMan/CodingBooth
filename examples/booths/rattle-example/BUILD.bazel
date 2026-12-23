@@ -1,0 +1,8 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# Building this proves every contract in src/ with the proofs in proofs/, and fails if one
+# does not check. `bazel run //:largest` proves, builds and runs it.
+rattle_binary(
+    name = "largest",
+    deps = ["@rattle//library/std"],
+)

@@ -1,0 +1,8 @@
+-- The vocabulary of the contracts in src/: what "the larger of two numbers" means.
+
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x

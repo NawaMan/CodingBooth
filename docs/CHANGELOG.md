@@ -4,6 +4,15 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Rattle and AnTT, experimental and x86-64 only.** Anthropic's research-preview verified
+  language and its proof assistant are now in the catalog. `antt` installs a prebuilt AnTT
+  (checker, slow-kernel rechecker, standard library and docs) from CodingBoothPrebuilt. `rattle`
+  sets a booth up for Rattle: Bazelisk, gcc and `rattle-bootstrap`. That command builds the
+  compiler once per machine, on request (4 to 6 hours, 32 GiB, since upstream ships no binary),
+  into the shared volume `booth-cache-rattle`. `antt+skills` and `rattle+skills` add the upstream
+  agent skills for Claude Code. See `examples/booths/rattle-example` (AnTT proofs, a
+  proved Rattle program, and Rattle's own verified compiler) and [BOOTH_CONFIG.md](BOOTH_CONFIG.md#rattle-and-antt-experimental-x86-64-only).
+
 ## 0.86.0
 
 - **Redis installs again.** Redis moved its apt signing key on 2026-12-16; the old
