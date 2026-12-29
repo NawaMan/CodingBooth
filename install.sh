@@ -5,6 +5,11 @@
 
 # CodingBooth Installer
 # Usage: curl -fsSL https://codingbooth.io/install.sh | bash
+#
+# CB_WRAPPER_URL — where to fetch the booth wrapper from (default: the latest
+# GitHub release). Tests point it at a checkout's own wrapper, e.g.
+#   CB_WRAPPER_URL=file://$PWD/booth bash install.sh
+# so this script can be tested before a release publishes anything.
 
 set -euo pipefail
 
@@ -82,7 +87,7 @@ check_host_requirements() {
 install_codingbooth() {
     # Download (don't pipe-bash) the wrapper. Piping would trigger the wrapper's
     # own pipe-install branch, which delegates back to this script — infinite loop.
-    curl -fsSL -o booth https://github.com/NawaMan/CodingBooth/releases/download/latest/booth
+    curl -fsSL -o booth "${CB_WRAPPER_URL:-https://github.com/NawaMan/CodingBooth/releases/download/latest/booth}"
     chmod +x booth
     ./booth install
     ./booth shell-config install

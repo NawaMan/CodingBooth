@@ -17,18 +17,26 @@
 # so they can go red for reasons no commit in this repo caused. Run those by
 # hand with `tests/wrapper/run-all.sh --include-public`.
 #
-# Triggers on: push touching the wrapper or its tests, same-path PRs, manual dispatch.
+# The host-install job runs install.sh with no container — on macOS, where the
+# runners have no Docker, and on Linux — via tests/wrapper/host-install.sh.
+# install.sh fetches this checkout's wrapper (CB_WRAPPER_URL), so a broken
+# installer fails here before a release publishes it.
+#
+# Triggers on: push touching the wrapper, install.sh or the tests, same-path
+# PRs, manual dispatch.
 name: Wrapper tests
 
 on:
   push:
     paths:
       - 'booth'
+      - 'install.sh'
       - 'tests/wrapper/**'
       - '.github/workflows/wrapper-tests.yaml'
   pull_request:
     paths:
       - 'booth'
+      - 'install.sh'
       - 'tests/wrapper/**'
       - '.github/workflows/wrapper-tests.yaml'
   workflow_dispatch:
@@ -83,3 +91,22 @@ jobs:
 
       - name: Run suite
         run: tests/wrapper/run-all.sh
+
+  host-install:
+    name: install.sh on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      # macOS ships zsh; Ubuntu does not, and without it the zsh check is skipped.
+      - name: Install zsh
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y zsh
+
+      - name: Run install.sh on the host
+        run: tests/wrapper/host-install.sh
