@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --select rattle+skills/antt/claude-code+auto-accept
+# Configured by: booth config --no-tui --overwrite --select rattle+skills/antt/claude-code+auto-accept+token-credential
 
 # Detect user-bound volumes and protect them from accidental rm -rf
 # by patching Claude Code's deny rules with jq.
