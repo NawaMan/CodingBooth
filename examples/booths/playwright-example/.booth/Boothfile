@@ -1,13 +1,15 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select nodejs+npm-upgrade/playwright:chromium,1.63.0
+# Configured by: booth config --no-tui --overwrite --select nodejs+npm-upgrade/playwright:chromium,1.63.0/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg NODE_VERSION=22
 arg NPM_VERSION=latest
 arg PLAYWRIGHT_BROWSERS=chromium
 arg PLAYWRIGHT_VERSION=1.63.0
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup nodejs ${NODE_VERSION}
 run npm install -g npm@${NPM_VERSION}
 env PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright

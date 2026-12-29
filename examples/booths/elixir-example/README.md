@@ -35,3 +35,23 @@ latest Elixir) to show a known-good pair held still. Each Elixir release ships p
 only some OTP majors: 1.18.4 has `elixir-otp-26.zip` and `elixir-otp-27.zip` but no OTP 28 build,
 so `erlang:28` with `elixir:1.18.4` 404s fetching the Elixir zip. OTP comes from builds.hex.pm,
 which publishes the same releases for amd64 and arm64, so this pair installs identically on both.
+
+## With Claude Code
+
+[Claude Code](https://docs.claude.com/en/docs/claude-code) is installed in this booth
+(`claude-code+auto-accept+token-credential`). Start the booth as usual and run `claude` in a
+terminal inside it. With `auto-accept` it works without asking at each step; destructive git
+commands stay denied.
+
+It needs a Claude login, which reaches the booth in one of three ways:
+
+| Your host | What to do |
+| --- | --- |
+| Linux, `claude` already logged in | nothing: the booth uses the host's login, mounted read-only |
+| any system, with a token | start the booth with `CLAUDE_CODE_OAUTH_TOKEN` set (`claude setup-token` creates one) |
+| anything else (macOS, or no login yet) | run `/login` in the booth, once for this folder |
+
+The details of each way, with [EnvFolio](https://github.com/NawaMan/EnvFolio) for the token, are in
+[Claude Code in a Booth: Logging in](https://github.com/NawaMan/CodingBooth/blob/main/docs/demos/claude/README.md#logging-in).
+Not using Claude? Ignore it: it runs only when you start it. To take it out of the booth, run
+`booth config --no-tui --overwrite --remove-select claude-code`.

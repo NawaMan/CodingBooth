@@ -1,5 +1,12 @@
-# Configured by: booth config --no-tui --overwrite --variant codeserver --expose +8000 --select erlang/gleam:1.18.1+vscode-ext/codeserver
+# Configured by: booth config --no-tui --overwrite --variant codeserver --expose +8000 --select erlang/gleam:1.18.1+vscode-ext/codeserver/claude-code+auto-accept+token-credential
 
 variant = "codeserver"
 
-run-args = ["--publish", "+8000:8000"]
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
+    "--publish", "+8000:8000"
+]
+
+cache-dirs = ["home/coder/.claude"]

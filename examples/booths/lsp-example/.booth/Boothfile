@@ -1,8 +1,9 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select lsp+markdown+toml+yaml+bash+typescript/neovim+lsp~config/helix/fresh
+# Configured by: booth config --no-tui --overwrite --select lsp+markdown+toml+yaml+bash+typescript/neovim+lsp~config/helix/fresh/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg FRESH_THEME=dark
 arg FRESH_VERSION=latest
 arg HELIX_VERSION=latest
@@ -10,6 +11,7 @@ arg LSP_SERVERS=
 arg NEOVIM_VERSION=stable
 arg NODE_VERSION=24
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup fresh --version ${FRESH_VERSION}
 env HELIX_RUNTIME=/opt/helix/runtime
 setup helix --version ${HELIX_VERSION}

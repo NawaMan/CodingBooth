@@ -1,9 +1,11 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --variant codeserver --select latex
+# Configured by: booth config --no-tui --overwrite --variant codeserver --select latex/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg LATEX_SCHEME=recommended
 
 setup latex --scheme ${LATEX_SCHEME}
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup latex-code-extension

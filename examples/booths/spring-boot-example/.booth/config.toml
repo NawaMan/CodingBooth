@@ -1,7 +1,12 @@
-# Configured by: booth config --no-tui --overwrite --expose +-1920:8080 --select java:21+maven:3.9.11+vscode-ext+gradle+gradle-cache
+# Configured by: booth config --no-tui --overwrite --expose +-1920:8080 --select java:21+maven:3.9.11+vscode-ext+gradle+gradle-cache/claude-code+auto-accept+token-credential
 
 
 run-args = [
     "-v", "booth-cache-gradle:/home/coder/.gradle/caches/modules-2",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
     "--publish", "+-1920:8080"
 ]
+
+cache-dirs = ["home/coder/.claude"]

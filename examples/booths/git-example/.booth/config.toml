@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --select gh+token/git-credential
+# Configured by: booth config --no-tui --overwrite --select gh+token/git-credential/claude-code+auto-accept+token-credential
 
 
 run-args = [
@@ -6,5 +6,10 @@ run-args = [
     "-e", "GITHUB_TOKEN",
     "-e", "GH_ENTERPRISE_TOKEN",
     "-e", "GH_HOST",
-    "-v", "~/.gitconfig:/etc/cb-home-seed/.gitconfig:ro"
+    "-v", "~/.gitconfig:/etc/cb-home-seed/.gitconfig:ro",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

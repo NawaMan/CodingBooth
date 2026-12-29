@@ -1,10 +1,12 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select dotnet
+# Configured by: booth config --no-tui --overwrite --select dotnet/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg DOTNET_CHANNEL=9.0
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 env DOTNET_ROOT=/opt/dotnet-stable
 env NUGET_PACKAGES=/opt/nuget-packages
 env DOTNET_CLI_TELEMETRY_OPTOUT=1

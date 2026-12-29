@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --expose 21200 --select n8n+expose+autostart+persist+sandbox+search
+# Configured by: booth config --no-tui --overwrite --expose 21200 --select n8n+expose+autostart+persist+sandbox+search/claude-code+auto-accept+token-credential
 
 # n8n Assistant code sandbox (needs Docker / dind). Runs before +autostart:
 # the settings n8n reads are written now, the containers start in the background.

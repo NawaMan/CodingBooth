@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --select lsp+markdown+toml+yaml+bash+typescript/neovim+lsp~config/helix/fresh
+# Configured by: booth config --no-tui --overwrite --select lsp+markdown+toml+yaml+bash+typescript/neovim+lsp~config/helix/fresh/claude-code+auto-accept+token-credential
 
 # Apply the selected Fresh theme. Other keys in the user config stay.
 theme="${FRESH_THEME:-dark}"

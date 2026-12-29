@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --select postgresql+pg-ext-pkg:pgvector,pg_trgm/postgrest+autostart+expose:+3000
+# Configured by: booth config --no-tui --overwrite --select postgresql+pg-ext-pkg:pgvector,pg_trgm/postgrest+autostart+expose:+3000/claude-code+auto-accept+token-credential
 
 # Enable extensions requested via +pg-ext-pkg, once PostgreSQL (LEVEL 50) is up.
 EXT_MANIFEST="/opt/codingbooth/postgresql/extensions.list"

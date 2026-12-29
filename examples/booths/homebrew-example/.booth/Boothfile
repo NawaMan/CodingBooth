@@ -1,10 +1,12 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select brew-pkg:bat,neovim,imagemagick,node,ffmpeg,gcc,postgresql,redis,nginx
+# Configured by: booth config --no-tui --overwrite --select brew-pkg:bat,neovim,imagemagick,node,ffmpeg,gcc,postgresql,redis,nginx/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
 arg BREW_PKGS=bat,ffmpeg,gcc,imagemagick,neovim,nginx,node,postgresql,redis
+arg CLAUDE_CODE_VERSION=latest
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 env PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH
 setup homebrew
 install brew ${BREW_PKGS}

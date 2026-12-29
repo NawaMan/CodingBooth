@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --select postgresql+pg-ext-pkg:pgvector,pg_trgm/postgrest+autostart+expose:+3000
+# Configured by: booth config --no-tui --overwrite --select postgresql+pg-ext-pkg:pgvector,pg_trgm/postgrest+autostart+expose:+3000/claude-code+auto-accept+token-credential
 
 # Auto-start PostgREST after PostgreSQL (LEVEL 50).
 PORT=${POSTGREST_PORT:-3000}

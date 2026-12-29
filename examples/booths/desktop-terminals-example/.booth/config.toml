@@ -1,4 +1,12 @@
-# Configured by: booth config --no-tui --overwrite --variant xfce --port 50731 --select alacritty/kitty
+# Configured by: booth config --no-tui --overwrite --variant xfce --port 50731 --select alacritty/kitty/claude-code+auto-accept+token-credential
 
 variant = "xfce"
 port = "50731"
+
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]

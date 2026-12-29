@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --select nodejs:22+npm-pkg:typescript@^5,ts-node,prettier,eslint,cowsay,figlet-cli+npm-cache+pnpm-cache
+# Configured by: booth config --no-tui --overwrite --select nodejs:22+npm-pkg:typescript@^5,ts-node,prettier,eslint,cowsay,figlet-cli+npm-cache+pnpm-cache/claude-code+auto-accept+token-credential
 
 
 run-args = [
@@ -7,5 +7,10 @@ run-args = [
     "-v", "booth-cache-npm:/home/coder/.npm",
     "-e", "npm_config_store_dir=/home/coder/.local/share/pnpm/store",
     "-e", "pnpm_config_store_dir=/home/coder/.local/share/pnpm/store",
-    "-v", "booth-cache-pnpm:/home/coder/.local/share/pnpm/store"
+    "-v", "booth-cache-pnpm:/home/coder/.local/share/pnpm/store",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

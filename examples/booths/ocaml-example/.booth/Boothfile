@@ -1,11 +1,13 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select ocaml
+# Configured by: booth config --no-tui --overwrite --select ocaml/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg OCAML_TOOLS_REVISION=1
 arg OCAML_VERSION=5.5.2
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup ocaml --version ${OCAML_VERSION} --tools-revision ${OCAML_TOOLS_REVISION}
 env OPAMROOT=/opt/ocaml/ocaml-${OCAML_VERSION}-tools${OCAML_TOOLS_REVISION}/opam
 env OPAMSWITCH=booth

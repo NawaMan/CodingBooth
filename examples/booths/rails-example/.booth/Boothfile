@@ -1,12 +1,14 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --expose +-7000:3000 --select ruby:3.3+vscode-ext+gem-pkg:rails/postgresql
+# Configured by: booth config --no-tui --overwrite --expose +-7000:3000 --select ruby:3.3+vscode-ext+gem-pkg:rails/postgresql/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg GEM_PKGS=rails
 arg PG_VERSION=latest
 arg RUBY_VERSION=3.3
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup postgresql --version ${PG_VERSION}
 env RBENV_ROOT=/opt/rbenv
 env GEM_HOME=/home/coder/.gem

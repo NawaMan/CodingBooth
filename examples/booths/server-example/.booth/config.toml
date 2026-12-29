@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --expose +8080 --select python:3.13.12+pip-config+vscode-ext/claude-code+credential+settings-cache/antigravity+credential
+# Configured by: booth config --no-tui --overwrite --expose +8080 --select python:3.13.12+pip-config+vscode-ext/claude-code+credential+settings-cache+auto-accept+token-credential/antigravity+credential
 
 
 run-args = [
@@ -8,6 +8,7 @@ run-args = [
     "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
     "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
     "-v", "~/.config/Antigravity:/etc/cb-home-seed/.config/Antigravity:ro",
     "-v", "~/Library/Application Support/Antigravity:/etc/cb-home-seed/.config/Antigravity:ro",
     "-v", "~/AppData/Roaming/Antigravity:/etc/cb-home-seed/.config/Antigravity:ro",

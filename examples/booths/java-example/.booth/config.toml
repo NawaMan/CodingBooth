@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --variant xfce --select java+maven+vscode-ext+kernel/python/notebook/idea+lombok/eclipse/jetbrains-plugin-pkg
+# Configured by: booth config --no-tui --overwrite --variant xfce --select java+maven+vscode-ext+kernel/python/notebook/idea+lombok/eclipse/jetbrains-plugin-pkg/claude-code+auto-accept+token-credential
 
 variant = "xfce"
 
@@ -6,5 +6,10 @@ run-args = [
     "-e", "PYTHONDONTWRITEBYTECODE=1",
     "-v", "~/.config/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/Library/Application Support/pip:/etc/cb-home-seed/.config/pip:ro",
-    "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro"
+    "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

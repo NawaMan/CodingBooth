@@ -1,9 +1,10 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select clang/cmake/make/apt-pkg:nlohmann-json3-dev
+# Configured by: booth config --no-tui --overwrite --select clang/cmake/make/apt-pkg:nlohmann-json3-dev/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
 arg APT_PKGS=nlohmann-json3-dev
+arg CLAUDE_CODE_VERSION=latest
 arg CMAKE_VERSION=latest
 arg LLVM_VERSION=18
 arg MAKE_VERSION=apt
@@ -14,6 +15,7 @@ env PATH=/opt/clang-stable/bin:$PATH
 env CC=clang
 env CXX=clang++
 setup clang --version ${LLVM_VERSION}
+setup claude-code ${CLAUDE_CODE_VERSION}
 env CMAKE_HOME=/opt/cmake
 env PATH=/opt/cmake/bin:$PATH
 setup cmake --version ${CMAKE_VERSION}

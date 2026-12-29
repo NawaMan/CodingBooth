@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose
+# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose/claude-code+auto-accept+token-credential
 
 dind = true
 
@@ -9,5 +9,10 @@ run-args = [
     "-e", "FLOCI_PORT=4566",
     "-v", "booth-flocidata-{name}:/home/coder/.floci",
     "-p", "4566:4566",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
     "-v", "~/.docker/config.json:/etc/cb-home-seed/.docker/config.json:ro"
 ]
+
+cache-dirs = ["home/coder/.claude"]

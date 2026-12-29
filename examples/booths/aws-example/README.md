@@ -134,3 +134,23 @@ booth config --no-tui --overwrite --add-select 'aws-cli:2.27.0'
 | Reading the copy    | **Not protected.** Anything running in the booth — you, a script, an agent — can read the keys and use your full permissions. Seed a scoped profile when that matters. |
 | Teardown            | A default run removes the container and its copy when the booth stops. With `--keep-alive` or `--persist-home` the copy survives in the stopped container or the home volume until you `booth remove` it. |
 | Seeding happens once | With `--persist-home`, the home is seeded only on first start; later changes to your host credentials do not reach the booth until the volume is removed. |
+
+## With Claude Code
+
+[Claude Code](https://docs.claude.com/en/docs/claude-code) is installed in this booth
+(`claude-code+auto-accept+token-credential`). Start the booth as usual and run `claude` in a
+terminal inside it. With `auto-accept` it works without asking at each step; destructive git
+commands stay denied.
+
+It needs a Claude login, which reaches the booth in one of three ways:
+
+| Your host | What to do |
+| --- | --- |
+| Linux, `claude` already logged in | nothing: the booth uses the host's login, mounted read-only |
+| any system, with a token | start the booth with `CLAUDE_CODE_OAUTH_TOKEN` set (`claude setup-token` creates one) |
+| anything else (macOS, or no login yet) | run `/login` in the booth, once for this folder |
+
+The details of each way, with [EnvFolio](https://github.com/NawaMan/EnvFolio) for the token, are in
+[Claude Code in a Booth: Logging in](https://github.com/NawaMan/CodingBooth/blob/main/docs/demos/claude/README.md#logging-in).
+Not using Claude? Ignore it: it runs only when you start it. To take it out of the booth, run
+`booth config --no-tui --overwrite --remove-select claude-code`.

@@ -1,4 +1,11 @@
-# Configured by: booth config --no-tui --overwrite --expose +-1910:8090 --select go+vscode-ext
+# Configured by: booth config --no-tui --overwrite --expose +-1910:8090 --select go+vscode-ext/claude-code+auto-accept+token-credential
 
 
-run-args = ["--publish", "+-1910:8090"]
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
+    "--publish", "+-1910:8090"
+]
+
+cache-dirs = ["home/coder/.claude"]

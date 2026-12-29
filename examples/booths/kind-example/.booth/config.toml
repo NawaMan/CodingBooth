@@ -1,11 +1,12 @@
-# Configured by: booth config --no-tui --overwrite --select dind/kind/claude-code/k9s
+# Configured by: booth config --no-tui --overwrite --select dind/kind/claude-code+auto-accept+token-credential/k9s
 
 dind = true
 
 run-args = [
     "-v", "~/.docker/config.json:/etc/cb-home-seed/.docker/config.json:ro",
     "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
-    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro"
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
 
 cache-dirs = ["home/coder/.claude"]

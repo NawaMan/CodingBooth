@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose
+# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose/claude-code+auto-accept+token-credential
 
 # Auto-start the Floci AWS emulator (needs Docker / dind).
 PORT=${FLOCI_PORT:-4566}

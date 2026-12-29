@@ -1,10 +1,15 @@
-# Configured by: booth config --no-tui --overwrite --select xonsh:0.24.2+default
+# Configured by: booth config --no-tui --overwrite --select xonsh:0.24.2+default/claude-code+auto-accept+token-credential
 
 
 run-args = [
     "-e", "USER_SHELL=/usr/local/bin/xonsh",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
     "-e", "PYTHONDONTWRITEBYTECODE=1",
     "-v", "~/.config/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/Library/Application Support/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro"
 ]
+
+cache-dirs = ["home/coder/.claude"]

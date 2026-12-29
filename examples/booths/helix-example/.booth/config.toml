@@ -1,4 +1,12 @@
-# Configured by: booth config --no-tui --overwrite --select helix:25.07.1+config-shared
+# Configured by: booth config --no-tui --overwrite --select helix:25.07.1+config-shared/claude-code+auto-accept+token-credential
 
+
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]
 
 shared-dirs = ["home/coder/.config/helix"]

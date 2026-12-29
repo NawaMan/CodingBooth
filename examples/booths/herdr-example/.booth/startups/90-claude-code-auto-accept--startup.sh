@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --variant terminal --select clang~vscode-ext/claude-code+auto-accept+credential+settings-cache/herdr
+# Configured by: booth config --no-tui --overwrite --variant terminal --select clang~vscode-ext/claude-code+auto-accept+credential+settings-cache+token-credential/herdr
 
 # Detect user-bound volumes and protect them from accidental rm -rf
 # by patching Claude Code's deny rules with jq.

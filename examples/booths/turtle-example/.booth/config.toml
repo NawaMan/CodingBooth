@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --variant xfce --select python~vscode-ext/thonny/apt-pkg:tk,xvfb/nodejs~vscode-ext/logo+autostart+expose
+# Configured by: booth config --no-tui --overwrite --variant xfce --select python~vscode-ext/thonny/apt-pkg:tk,xvfb/nodejs~vscode-ext/logo+autostart+expose/claude-code+auto-accept+token-credential
 
 variant = "xfce"
 
@@ -8,5 +8,10 @@ run-args = [
     "-v", "~/Library/Application Support/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/.npmrc:/etc/cb-home-seed/.npmrc:ro",
-    "-p", "18610:18610"
+    "-p", "18610:18610",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

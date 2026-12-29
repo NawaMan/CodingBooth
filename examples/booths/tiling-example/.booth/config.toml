@@ -1,3 +1,11 @@
-# Configured by: booth config --no-tui --overwrite --variant desktop-xfce --select i3+default+ctrl-alt+gaps
+# Configured by: booth config --no-tui --overwrite --variant desktop-xfce --select i3+default+ctrl-alt+gaps/claude-code+auto-accept+token-credential
 
 variant = "desktop-xfce"
+
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]

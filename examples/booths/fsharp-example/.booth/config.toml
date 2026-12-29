@@ -1,2 +1,10 @@
-# Configured by: booth config --no-tui --overwrite --select dotnet
+# Configured by: booth config --no-tui --overwrite --select dotnet/claude-code+auto-accept+token-credential
 
+
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]

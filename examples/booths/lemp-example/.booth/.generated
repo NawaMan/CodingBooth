@@ -2,5 +2,5 @@
 # `booth config` compares against this to detect hand-edits before
 # overwriting them. Commit it. Delete it to have those files treated
 # as hand-written (booth config will then refuse to clobber them).
-Boothfile=sha256:68bfd9d7c510e65d9b1377cf007f41832d5590fdb262b47ba1ef27dc02d1833b
-config.toml=sha256:3cb4e8fad18af9bbc7f2b55a3d5931877df5d22f523225b9f826941b850bfbb2
+Boothfile=sha256:54bebd735abb4cf5e9c3ff72068563bef749b19520d939843e070615a3223299
+config.toml=sha256:58a0ab8e5d688dd98848867b3df626932ea5f42555ceba0802d7b8ffcb80ff15

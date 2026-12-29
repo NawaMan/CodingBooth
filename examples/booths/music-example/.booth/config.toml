@@ -1,9 +1,14 @@
-# Configured by: booth config --no-tui --overwrite --select lilypond+play/supercollider/csound/chuck/host-audio+jack
+# Configured by: booth config --no-tui --overwrite --select lilypond+play/supercollider/csound/chuck/host-audio+jack/claude-code+auto-accept+token-credential
 
 
 run-args = [
     "-v", "$XDG_RUNTIME_DIR/pulse/native:/run/pulse/native:ro",
     "-e", "PULSE_SERVER=unix:/run/pulse/native",
     "-v", "$XDG_RUNTIME_DIR/pipewire-0:/run/pipewire/pipewire-0:ro",
-    "-e", "PIPEWIRE_RUNTIME_DIR=/run/pipewire"
+    "-e", "PIPEWIRE_RUNTIME_DIR=/run/pipewire",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

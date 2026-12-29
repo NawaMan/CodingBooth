@@ -1,3 +1,11 @@
-# Configured by: booth config --no-tui --overwrite --variant codeserver --select lean:4.35.0+vscode-ext
+# Configured by: booth config --no-tui --overwrite --variant codeserver --select lean:4.35.0+vscode-ext/claude-code+auto-accept+token-credential
 
 variant = "codeserver"
+
+run-args = [
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]

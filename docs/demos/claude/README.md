@@ -37,18 +37,65 @@ with these pieces:
 | `credential` *(on by default)* | Mounts your host's Claude login into the booth, read-only. |
 | `settings-cache` *(on by default)* | Keeps `~/.claude` (settings, history, sessions) across booth restarts. |
 | `auto-accept` | Lets Claude use its tools without asking, but denies destructive git commands and `rm -rf /`. |
+| `token-credential` *(optional)* | Passes a `CLAUDE_CODE_OAUTH_TOKEN` from the host into the booth. See [Logging in](#logging-in). |
 
-**Log in once on the host** (`claude`, then `/login`) and every booth from this folder is logged
-in too. On macOS the login lives in the Keychain and cannot be mounted. Use a token instead:
+### Logging in
+
+Claude Code in the booth needs a Claude login. There are three ways to give it one, and a booth
+can accept all three at once:
 
 ```bash
-booth config --select claude-code+auto-accept+token-credential~credential
-claude setup-token                        # on the host, once; copy the sk-ant-oat01-... token
-export CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...
+booth config --select claude-code+auto-accept+token-credential
 ```
 
-[claude-token-example](../../../examples/booths/claude-token-example/) covers the token
-route in full, including how to keep the token out of your shell history.
+| Your host | What to do | How often |
+| --- | --- | --- |
+| Linux, `claude` already logged in | nothing | never |
+| any system, with a token | start the booth with `CLAUDE_CODE_OAUTH_TOKEN` set | token once, then each start |
+| anything else | run `/login` in the booth | once per project folder |
+
+**1. The host's login (Linux: nothing to do).** `credential` mounts your host's
+`~/.claude/.credentials.json`, read-only, on every start. If you have used `claude` on the host
+(`claude`, then `/login`), every booth from this folder is logged in too. This does not work on
+macOS, where Claude Code keeps the login in the Keychain and there is no file to mount, nor on a
+host where you never logged in. The booth still starts; `claude` then asks you to log in.
+
+**2. A token (macOS, Windows, CI, or to keep your login out of the booth).** `token-credential`
+passes `CLAUDE_CODE_OAUTH_TOKEN` into the booth. Create the token once on the host. It needs a
+Pro, Max, Team or Enterprise subscription, not API billing:
+
+```bash
+claude setup-token        # log in in the browser; copy the sk-ant-oat01-... token (shown once)
+```
+
+Then give it to the booth in one of these ways:
+
+- **[EnvFolio](https://github.com/NawaMan/EnvFolio)** keeps the token encrypted and hands it only
+  to the command you run. Store it once, and it works for every booth on the machine:
+  ```bash
+  folio insert secret claude/code-oauth-token     # paste the token; asked twice, no echo
+  folio exec -s claude -- ./booth                 # each start
+  ```
+  `folio` names the variable after the entry's path, so `claude/code-oauth-token` becomes
+  `CLAUDE_CODE_OAUTH_TOKEN`.
+- **`.booth/.env`**: add the line `CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...`. The file is
+  gitignored, and booth refuses to start if it is not.
+- **The shell**: `export CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...` before `./booth`.
+
+When the token is set, Claude Code uses it and ignores the host's login. When it is not set, the
+host's login is used. Never put the token in `config.toml`, a Justfile or any committed file. To
+have a booth that takes only the token and never mounts the host's login, switch `credential` off:
+`--select claude-code+auto-accept+token-credential~credential`, as
+[claude-token-example](../../../examples/booths/claude-token-example/) does.
+
+**3. Log in inside the booth.** Run `claude` in the booth, then `/login`, and follow the link.
+`settings-cache` keeps the login in `.booth/cache/` (gitignored), so you do this once per project
+folder.
+
+**Check it.** In the booth: `claude -p "Reply with one word: pong"`. `OAuth session expired` means
+the host's login is out of date: run `claude` and `/login` on the host, then start the booth
+again. `OAuth access token is invalid` means the token is wrong or revoked. A booth that is
+already running keeps the token it was started with: stop it and start it again.
 
 ## 2. Chat with Claude inside the booth
 

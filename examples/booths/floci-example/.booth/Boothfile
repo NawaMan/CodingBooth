@@ -1,14 +1,16 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose
+# Configured by: booth config --no-tui --overwrite --select aws-cli/floci+autostart+expose/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
 arg AWS_CLI_VERSION=latest
+arg CLAUDE_CODE_VERSION=latest
 arg FLOCI_HOST_PORT=4566
 arg FLOCI_PORT=4566
 arg FLOCI_VERSION=latest
 
 setup aws-cli --version ${AWS_CLI_VERSION}
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup dind
 env AWS_ENDPOINT_URL=http://localhost:${FLOCI_PORT}
 env AWS_ACCESS_KEY_ID=test

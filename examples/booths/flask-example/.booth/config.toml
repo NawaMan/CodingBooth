@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --expose +-4445:5555 --select python+vscode-ext
+# Configured by: booth config --no-tui --overwrite --expose +-4445:5555 --select python+vscode-ext/claude-code+auto-accept+token-credential
 
 
 run-args = [
@@ -6,5 +6,10 @@ run-args = [
     "-v", "~/.config/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/Library/Application Support/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}",
     "--publish", "+-4445:5555"
 ]
+
+cache-dirs = ["home/coder/.claude"]

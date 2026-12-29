@@ -1,5 +1,5 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --variant xfce --port 50411 --set common-args=--platform --set common-args=${CB_ANDROID_PLATFORM:-linux/amd64} --set engine=docker --select java:17/android-sdk+emulator+kvm
+# Configured by: booth config --no-tui --overwrite --variant xfce --port 50411 --set common-args=--platform --set common-args=${CB_ANDROID_PLATFORM:-linux/amd64} --set engine=docker --select java:17/android-sdk+emulator+kvm/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
@@ -8,9 +8,11 @@ arg ANDROID_BUILD_TOOLS=34.0.0
 arg ANDROID_CMDLINE_TOOLS=11076708
 arg ANDROID_IMAGE_ABI=x86_64
 arg ANDROID_IMAGE_TAG=default
+arg CLAUDE_CODE_VERSION=latest
 arg JDK_VENDOR=temurin
 arg JDK_VERSION=17
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 env JAVA_HOME=/opt/jdk${JDK_VERSION}
 env CB_JAVA_HOME=/opt/jdk${JDK_VERSION}
 env CB_JDK_VERSION=${JDK_VERSION}

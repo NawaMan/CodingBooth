@@ -1,4 +1,4 @@
-# Configured by: booth config --no-tui --overwrite --variant xfce --port 30000 --select go:1.25.7+vscode-ext+kernel+mod-cache/python:3.13.12+pip-config+vscode-ext/notebook:18888/codeserver:19999
+# Configured by: booth config --no-tui --overwrite --variant xfce --port 30000 --select go:1.25.7+vscode-ext+kernel+mod-cache/python:3.13.12+pip-config+vscode-ext/notebook:18888/codeserver:19999/claude-code+auto-accept+token-credential
 
 variant = "xfce"
 port = "30000"
@@ -11,5 +11,10 @@ run-args = [
     "-e", "PYTHONDONTWRITEBYTECODE=1",
     "-v", "~/.config/pip:/etc/cb-home-seed/.config/pip:ro",
     "-v", "~/Library/Application Support/pip:/etc/cb-home-seed/.config/pip:ro",
-    "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro"
+    "-v", "~/AppData/Roaming/pip:/etc/cb-home-seed/.config/pip:ro",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
 ]
+
+cache-dirs = ["home/coder/.claude"]

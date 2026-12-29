@@ -1,9 +1,16 @@
-# Configured by: booth config --no-tui --overwrite --variant xfce --port 50411 --set common-args=--platform --set common-args=${CB_ANDROID_PLATFORM:-linux/amd64} --set engine=docker --select java:17/android-sdk+emulator+kvm
+# Configured by: booth config --no-tui --overwrite --variant xfce --port 50411 --set common-args=--platform --set common-args=${CB_ANDROID_PLATFORM:-linux/amd64} --set engine=docker --select java:17/android-sdk+emulator+kvm/claude-code+auto-accept+token-credential
 
 variant = "xfce"
 port = "50411"
 
-run-args = ["--device", "/dev/kvm"]
+run-args = [
+    "--device", "/dev/kvm",
+    "-v", "~/.claude.json:/etc/cb-home-seed/.claude.json:ro",
+    "-v", "~/.claude/.credentials.json:/etc/cb-home/.claude/.credentials.json:ro",
+    "-e", "CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}"
+]
+
+cache-dirs = ["home/coder/.claude"]
 
 common-args = ["--platform", "${CB_ANDROID_PLATFORM:-linux/amd64}"]
 engine = "docker"

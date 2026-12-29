@@ -1,13 +1,15 @@
 # syntax=codingbooth/boothfile:1
-# Configured by: booth config --no-tui --overwrite --select gcc:16+fortran+cobol+algol68/prolog/smalltalk/fpc
+# Configured by: booth config --no-tui --overwrite --select gcc:16+fortran+cobol+algol68/prolog/smalltalk/fpc/claude-code+auto-accept+token-credential
 
 env APT_SNAPSHOT=20261216T000000Z
 
+arg CLAUDE_CODE_VERSION=latest
 arg FPC_VERSION=latest
 arg GCC_VERSION=16
 arg PHARO_VERSION=14
 arg PROLOG_IMPL=swi
 
+setup claude-code ${CLAUDE_CODE_VERSION}
 setup fpc --version ${FPC_VERSION}
 env GCC_HOME=/opt/gcc-stable
 env PATH=/opt/gcc-stable/bin:$PATH

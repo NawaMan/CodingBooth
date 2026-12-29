@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-# Configured by: booth config --no-tui --overwrite --variant xfce --select wails:v3.0.0-beta.16+android/android-sdk+emulator+kvm
+# Configured by: booth config --no-tui --overwrite --variant xfce --select wails:v3.0.0-beta.16+android/android-sdk+emulator+kvm/claude-code+auto-accept+token-credential
 
 if [ -e /dev/kvm ]; then
   if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
