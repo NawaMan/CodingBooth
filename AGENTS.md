@@ -316,8 +316,10 @@ Summary of the procedure:
 4. If step 1 stashed anything, `git stash apply <sha>` (not `pop`), confirm, then `git stash drop
    <sha>`.
 5. **Clean up the worktree and branch** as part of landing: stop any booth *you* started for that
-   worktree, then from the main clone `git worktree remove worktree/<name>` and `git branch -d
-   <name>` — both **without** `--force`.
+   worktree, **check that no booth at all is still running from it** (a booth whose project folder
+   is removed can no longer be stopped cleanly; if the user's booth is running there, ask them to
+   close it and wait), then from the main clone `git worktree remove worktree/<name>` and
+   `git branch -d <name>` — both **without** `--force`.
 
 **Never push** as part of landing. The merge in step 3 only ever touches the local `main` —
 pushing is its own explicit ask (Rule 8).
@@ -338,6 +340,12 @@ booths pile up:
 ./booth stop   --name <booth>       # stop a booth you started (add --force if it will not)
 ./booth remove --name <booth>       # then remove the container if it lingers
 ```
+
+Before removing a worktree, make sure **no** booth is still running from it — including one the user
+started, and one started from an example folder inside it. A booth keeps its stop request in the
+project folder, so deleting that folder leaves a booth that only Ctrl+C can end. The command that
+lists such booths is in the `work-finish` skill, step 7. If one is the user's, ask them to close it
+and wait.
 
 Then, **from the main clone** (never from inside the worktree you are deleting):
 

@@ -225,6 +225,30 @@ never stop one you did not start):
 ./booth stop --name <name>            # skip if you never started this worktree's booth
 ```
 
+**Then check that no booth is still running from the worktree — yours or the user's.** A booth
+keeps its stop request, activity stamp and lifecycle log in the project folder's `.booth/.tmp/`.
+Remove the folder under a running booth and it can no longer be stopped cleanly: `exit` and
+`booth stop` fail with `No such file or directory`, and the user has to Ctrl+C it. Git does not
+notice — `worktree remove` succeeds — so this check is the only guard:
+
+```bash
+wt="$(git -C <main-clone> rev-parse --show-toplevel)/worktree/<name>"
+docker ps -q | xargs -r docker inspect \
+    --format '{{.Name}}{{range .Mounts}} {{.Source}}{{end}}' \
+  | awk -v wt="$wt" '{ for (i = 2; i <= NF; i++) if ($i == wt || index($i, wt "/") == 1) { print $1; next } }'
+```
+
+It prints every container with a mount from inside the worktree, so it also catches a booth
+started from an example folder under it (`worktree/<name>/examples/booths/…`), which `./booth list`
+shows under a different name. On Podman, use `podman` in place of `docker`.
+
+- **Prints nothing** → go on.
+- **Prints a booth you started** → stop it (above) and run the check again.
+- **Prints a booth you did not start** → **stop here.** Do not stop it and do not remove the
+  worktree. Tell the user which booth is running from which folder, ask them to close it, and
+  finish the cleanup after they say it is closed. The merge is already done, so nothing is lost by
+  waiting; report the land as *not fully done* (step 8) until the worktree is gone.
+
 Then, **from the main clone** (never from inside the worktree being removed):
 
 ```bash
