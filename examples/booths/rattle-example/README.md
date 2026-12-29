@@ -9,7 +9,8 @@ goes in three steps, each with its own `just` recipes (`just --list`):
 3. **Rattle's own example** — `exprc`, a compiler written in Rattle and proved correct down to
    the x86 executable it writes.
 
-Selected with `rattle+skills` and `antt` (both experimental, x86-64 only).
+Selected with `rattle+skills` and `antt` (both experimental, x86-64 only), plus
+`claude-code+auto-accept`, so [Claude Code](#with-claude-code) is in the booth and knows both.
 
 ## 1. AnTT: proofs
 
@@ -113,9 +114,23 @@ ones take much longer.
 
 ## With Claude Code
 
+Claude Code is installed in the booth, and it uses the `claude` login you already have on the
+host: log in there once (`claude`, then `/login`) and there is nothing to set up here.
+
+```bash
+./booth          # a shell in the booth
+claude           # a Claude Code session on this project
+```
+
 `rattle+skills` installs the upstream `rattle` and `antt` agent skills in `~/.claude/skills`, so
 `claude` in the booth knows both: ask it to fill `?step`, prove something new in `antt/src`, or
-give `max` a stronger contract.
+give `max` a stronger contract. With `auto-accept` it runs `antt check` and `bazel` without
+asking each time; destructive git commands stay denied.
+
+The login is your host's `~/.claude/.credentials.json`, mounted read-only. On macOS the login is
+in the Keychain and cannot be mounted, and on a host with no `claude` login there is nothing to
+mount either: run `/login` inside the booth (it is remembered in `.booth/cache/`), or pass a
+token as [claude-token-example](../claude-token-example/) does.
 
 ## Tests
 
