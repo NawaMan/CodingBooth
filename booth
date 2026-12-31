@@ -21,7 +21,7 @@ if [[ "$0" == "bash" || "$0" == "-bash" || "$0" == "/bin/bash" || \
     exit 0
 fi
 
-VERSION=1.0.0
+VERSION=1.0.1
 VERBOSE="${VERBOSE:-true}"
 
 # Resolve this wrapper's absolute path (follow symlinks). All project paths are
@@ -926,10 +926,9 @@ EOF
     esac
     echo ""
 
-    local project_dir project_booth self_real project_real=""
+    local project_dir project_booth
     project_dir="$(pwd -P)"
     project_booth="${project_dir}/booth"
-    self_real="$(realpath "$WRAPPER_SELF")"
 
     if [[ -e "$project_booth" ]]; then
         if [[ ! -f "$project_booth" ]]; then
@@ -941,15 +940,15 @@ EOF
             echo "Remove or rename it, then re-run: booth config" >&2
             exit 1
         fi
-        project_real="$(realpath "$project_booth")"
     else
         cp -f "$WRAPPER_SELF" "$project_booth"
         chmod 755 "$project_booth"
         echo "✓ Project wrapper: $project_booth"
-        project_real="$(realpath "$project_booth")"
     fi
 
-    if [[ "$self_real" == "$project_real" ]]; then
+    # -ef, not a path compare: one file can have two spellings (Git Bash shows
+    # its Temp folder as both /tmp and /c/Users/…/Temp, and pwd -P picks one).
+    if [[ "$WRAPPER_SELF" -ef "$project_booth" ]]; then
         # Already the project wrapper — install in-process, then Main continues.
         DownloadBooth "latest" "shared" || exit $?
         return 0
@@ -974,10 +973,9 @@ ensure_project_wrapper_for_install() {
     local cmd="$1"
     shift
 
-    local project_dir project_booth self_real project_real=""
+    local project_dir project_booth
     project_dir="$(pwd -P)"
     project_booth="${project_dir}/booth"
-    self_real="$(realpath "$WRAPPER_SELF")"
 
     if [[ -e "$project_booth" ]]; then
         if [[ ! -f "$project_booth" ]]; then
@@ -989,8 +987,8 @@ ensure_project_wrapper_for_install() {
             echo "Remove or rename it, then re-run: booth $cmd" >&2
             exit 1
         fi
-        project_real="$(realpath "$project_booth")"
-        if [[ "$self_real" == "$project_real" ]]; then
+        # -ef: same file, however each path is spelled (see above).
+        if [[ "$WRAPPER_SELF" -ef "$project_booth" ]]; then
             return 0
         fi
     fi
@@ -1548,13 +1546,13 @@ is_homebrew_wrapper() {
 }
 
 # Nearest folder at or above $PWD holding an executable ./booth that is not this
-# wrapper. Prints it; returns 1 if none.
+# wrapper (-ef: the same file, whatever its path is called). Prints it; returns 1 if none.
 find_project_booth_dir() {
     local dir
     dir="$(pwd -P)"
     while true; do
         if [[ -x "$dir/booth" && -f "$dir/booth" \
-              && "$(realpath "$dir/booth")" != "$WRAPPER_SELF" ]]; then
+              && ! "$dir/booth" -ef "$WRAPPER_SELF" ]]; then
             printf '%s\n' "$dir"
             return 0
         fi
@@ -1607,7 +1605,7 @@ GlobalDispatch() {
             # Always $PWD. A project wrapper there runs it; this one would copy
             # itself over ./booth first (ensure_project_wrapper_for_install).
             if [[ -x "$PWD/booth" && -f "$PWD/booth" \
-                  && "$(realpath "$PWD/booth")" != "$WRAPPER_SELF" ]]; then
+                  && ! "$PWD/booth" -ef "$WRAPPER_SELF" ]]; then
                 exec "$PWD/booth" "$@"
             fi
             return 0 ;;
@@ -1625,7 +1623,7 @@ GlobalDispatch() {
     done
     if [[ -n "$code" ]] && code_abs="$(cd "$code" 2>/dev/null && pwd -P)" \
        && [[ -x "$code_abs/booth" && -f "$code_abs/booth" \
-             && "$(realpath "$code_abs/booth")" != "$WRAPPER_SELF" ]]; then
+             && ! "$code_abs/booth" -ef "$WRAPPER_SELF" ]]; then
         exec "$code_abs/booth" "$@"
     fi
 
