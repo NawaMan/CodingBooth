@@ -21,7 +21,7 @@ runners must be run from their own directory.
 | `config/template/` | `run-all-tests.sh` | one template's selection builds a real booth with the tool in it (`--heavy` adds the desktop ones); suite `template` in `run-automate-tests.sh` | `config/test-helpers--source.sh` |
 | `config-tui/` | `run-all-tests.sh` | drives the config TUI with scripted keystrokes (needs `vhs`, `ttyd`, `ffmpeg`) | `config-tui/tui-helpers--source.sh` |
 | `wrapper/` | `run-all.sh` | the `booth` wrapper script, exercised inside a container | `wrapper/_lib.sh` |
-| `wrapper/host-install.sh` | run it directly | `install.sh` run on the host itself (no container; CI runs it on macOS and Linux), fetching this checkout's wrapper via `CB_WRAPPER_URL`; HOME is a temp dir | none (self-contained) |
+| `wrapper/host-install.sh` | run it directly | `install.sh` run on the host itself (no container; CI runs it on macOS, Windows in Git Bash, and Linux), fetching this checkout's wrapper via `CB_WRAPPER_URL`; HOME is a temp dir | none (self-contained) |
 | `tooling/` | run each `test*.sh` directly | repo tooling under `build/` (e.g. `strip-session-stamp.sh`), in throwaway git repos; no booth, no Docker | none (self-contained) |
 
 Three different helper libraries means three different vocabularies. `common--source.sh` suites
@@ -32,7 +32,8 @@ Match the suite you are in rather than importing a habit from another one.
 ## The Go suite runs on every host booth runs on
 
 `unit/` is the one suite that runs on Linux, macOS **and** Windows, because the CLI it tests is
-installed on all three. Two helpers in `cli/src/internal/` are what keep it that way; read their
+installed on all three, and `.github/workflows/go-unit-tests.yaml` runs it on all three (skipping
+`TestIntegration_*`). Two helpers in `cli/src/internal/` are what keep it that way; read their
 package comments before writing a test that reaches outside its own process.
 
 **A fake engine is a copy of the test binary, not a shell script** —

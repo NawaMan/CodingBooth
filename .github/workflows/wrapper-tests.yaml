@@ -18,7 +18,8 @@
 # hand with `tests/wrapper/run-all.sh --include-public`.
 #
 # The host-install job runs install.sh with no container — on macOS, where the
-# runners have no Docker, and on Linux — via tests/wrapper/host-install.sh.
+# runners have no Docker, on Windows in Git Bash, where they run no Linux
+# containers, and on Linux — via tests/wrapper/host-install.sh.
 # install.sh fetches this checkout's wrapper (CB_WRAPPER_URL), so a broken
 # installer fails here before a release publishes it.
 #
@@ -97,9 +98,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-24.04]
+        os: [macos-latest, ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    # Git Bash on Windows (PowerShell is the default there); bash elsewhere.
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v5
 
