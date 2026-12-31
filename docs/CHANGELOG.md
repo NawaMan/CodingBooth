@@ -4,6 +4,16 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Claude Code in almost every example.** 88 examples (rattle-example and 87 more) now select
+  `claude-code+auto-accept+token-credential`, so each booth takes a Claude login three ways: the
+  host's login (Linux, nothing to do), a `CLAUDE_CODE_OAUTH_TOKEN` (any system), or `/login` inside
+  the booth. Each README has a short "With Claude Code" section; the full guide is the new "Logging
+  in" section of [docs/demos/claude/README.md](demos/claude/README.md). Examples where Claude Code
+  would conflict with what they show (the other agents, the login-off and allowlist examples, the
+  host-login/token pair) are unchanged.
+
+## 0.87.0
+
 - **Catalog version pins refreshed for 0.87.0.** New defaults: Obsidian 1.16.2, Freelens 2.2.0,
   sccache 0.22.0, Mojo 1.3.0, protoc-gen-grpc-java 1.86.0, CloudBeaver 26.3.1. New fallbacks (used
   when `latest` cannot be resolved): just 1.60.0, Orca 1.4.320, ThinkRail 0.6.0, Floci 1.1.4,
