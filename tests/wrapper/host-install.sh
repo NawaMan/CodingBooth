@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # host-install — run this checkout's install.sh on the host itself, not in a
 # container, the way a user does: `curl … install.sh | bash` from a project
-# folder. Exists for the macOS CI job (GitHub's Mac runners have no Docker, so
-# the containerised tests/wrapper/ suite cannot run there), and works on Linux
-# too.
+# folder. Exists for the macOS and Windows CI jobs (GitHub's Mac runners have no
+# Docker, and its Windows runners run no Linux containers, so the containerised
+# tests/wrapper/ suite cannot run on either), and works on Linux too. On Windows
+# it runs in Git Bash, the shell booth needs there.
 #
 # install.sh fetches the wrapper from CB_WRAPPER_URL, pointed here at this
 # checkout's ./booth, so both files under test are the ones in this commit. The
 # CodingBooth binary itself is still downloaded from GitHub Releases, as on a
 # user's machine.
 #
-# Nothing outside a temporary folder is touched: HOME, the XDG dirs and the
-# booth cache are all redirected into it, so the rc files and the central
+# Nothing outside a temporary folder is touched: HOME, the XDG dirs, Windows'
+# LOCALAPPDATA and the booth cache are all redirected into it, so the rc files and the central
 # wrapper copy that shell-config writes land there and are deleted at the end.
 #
 # Usage: tests/wrapper/host-install.sh        (exit 0 = pass)
@@ -26,8 +27,21 @@ trap 'rm -rf "$WORK"' EXIT
 
 export HOME="$WORK/home"
 unset XDG_DATA_HOME XDG_CACHE_HOME XDG_CONFIG_HOME BOOTH_CACHE_DIR
-export CB_WRAPPER_URL="file://$REPO_ROOT/booth"
 mkdir -p "$HOME" "$WORK/proj/src/deep"
+
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        # The wrapper keeps its cache and central copy in %LOCALAPPDATA% here.
+        export LOCALAPPDATA="$WORK/localappdata"
+        mkdir -p "$LOCALAPPDATA"
+        # Git Bash's curl is a Windows program: it wants file:///D:/a/..., not
+        # the shell's /d/a/... form.
+        export CB_WRAPPER_URL="file:///$(cygpath -m "$REPO_ROOT/booth")"
+        ;;
+    *)
+        export CB_WRAPPER_URL="file://$REPO_ROOT/booth"
+        ;;
+esac
 
 failures=0
 ok()   { echo "  ok    $1"; }
@@ -49,8 +63,9 @@ echo "$out" | sed 's/^/  | /'
 
 # --- what it should leave behind ---
 case "$(uname -s)" in
-    Darwin*) data_dir="$HOME/Library/Application Support/codingbooth" ;;
-    *)       data_dir="$HOME/.local/share/codingbooth" ;;
+    Darwin*)              data_dir="$HOME/Library/Application Support/codingbooth" ;;
+    MINGW*|MSYS*|CYGWIN*) data_dir="$LOCALAPPDATA/codingbooth" ;;
+    *)                    data_dir="$HOME/.local/share/codingbooth" ;;
 esac
 
 check "./booth is executable"                    test -x ./booth
