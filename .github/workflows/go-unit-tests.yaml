@@ -1,0 +1,52 @@
+# Runs the Go unit tests (cli/) on Linux, macOS and Windows.
+#
+# The unit suite is the one suite written to pass on all three hosts booth runs
+# on (tests/README.md, "The Go suite runs on every host booth runs on"); this is
+# what keeps it that way. TestIntegration_* tests are skipped, as
+# tests/unit/run-go-unit-tests.sh skips them: they want a Docker that runs Linux
+# containers, which the macOS and Windows runners do not have.
+#
+# Triggers on: push and PR touching cli/ or this file, manual dispatch.
+name: Go unit tests
+
+on:
+  push:
+    paths:
+      - 'cli/**'
+      - '.github/workflows/go-unit-tests.yaml'
+  pull_request:
+    paths:
+      - 'cli/**'
+      - '.github/workflows/go-unit-tests.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: go-unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: go test on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: cli/go.mod
+          cache-dependency-path: cli/go.sum
+
+      - name: Run the unit tests
+        run: go test -count=1 -skip 'TestIntegration_' ./...
