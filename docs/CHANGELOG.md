@@ -4,6 +4,13 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Wrapper `1.0.1`: `booth install` works in Git Bash folders under `/tmp`.** The wrapper checked
+  whether it already was the project's `./booth` by comparing two path strings. In Git Bash one
+  folder can have two names (`/tmp` is also `/c/Users/<you>/AppData/Local/Temp`), so the check
+  failed and `cp` refused to copy the file onto itself. Every "is that ./booth this wrapper?" check
+  (install, and the hand-off from `booth` on PATH to a project's `./booth`) now asks whether both
+  paths are the same file (`-ef`). Found by the new Windows job of the `install.sh` test.
+
 - **Claude Code in almost every example.** 88 examples (rattle-example and 87 more) now select
   `claude-code+auto-accept+token-credential`, so each booth takes a Claude login three ways: the
   host's login (Linux, nothing to do), a `CLAUDE_CODE_OAUTH_TOKEN` (any system), or `/login` inside
