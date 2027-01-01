@@ -4,6 +4,8 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+## 0.88.0
+
 - **Catalog version pins refreshed for 0.88.0.** New defaults: sccache 0.23.0, Julia 1.13.6, and in
   the notebook image JupyterLab 4.7.0 (jupyter-server 2.21.3, jupyterlab-server 2.29.0,
   jupyter-server-proxy 4.6.1, pip 26.3.1), evcxr_jupyter 0.23.0, goimports 0.54.0 and the IHaskell
