@@ -7,17 +7,24 @@ package docker_test
 import (
 	"io"
 	"os/exec"
+	"strings"
 	"testing"
 )
 
+// requireDocker skips unless a Docker daemon answers AND runs Linux containers.
+// The tests build images FROM Linux bases; a Windows-containers daemon (the
+// GitHub Windows runner) answers `docker version` but cannot build them.
 func requireDocker(t *testing.T) {
 	t.Helper()
 
-	cmd := exec.Command("docker", "version")
-	cmd.Stdout = io.Discard
+	cmd := exec.Command("docker", "version", "--format", "{{.Server.Os}}")
 	cmd.Stderr = io.Discard
-	if err := cmd.Run(); err != nil {
+	out, err := cmd.Output()
+	if err != nil {
 		t.Skipf("Skipping test - docker not available: %v", err)
+	}
+	if serverOS := strings.TrimSpace(string(out)); serverOS != "linux" {
+		t.Skipf("Skipping test - docker daemon runs %q containers, not linux", serverOS)
 	}
 }
 
@@ -31,4 +38,3 @@ func requirePodman(t *testing.T) {
 		t.Skipf("Skipping test - podman not available: %v", err)
 	}
 }
-

@@ -49,4 +49,5 @@ jobs:
           cache-dependency-path: cli/go.sum
 
       - name: Run the unit tests
-        run: go test -count=1 -skip 'TestIntegration_' ./...
+        # -v so a skipped test (no Docker, or a Windows-containers daemon) shows in the log.
+        run: go test -v -count=1 -skip 'TestIntegration_' ./...
