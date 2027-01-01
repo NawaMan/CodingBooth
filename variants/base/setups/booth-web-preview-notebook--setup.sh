@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.0
+# cb-version: 0.2.0
 
 # booth-web-preview-notebook--setup.sh
 # Web Preview for the notebook variant: the same controls code-server's
@@ -28,7 +28,7 @@ if [[ -z "${CB_NOTEBOOK_VENV_DIR:-}" || ! -x "${CB_NOTEBOOK_VENV_DIR}/bin/jupyte
 fi
 
 # 4.x is the line for JupyterLab 4, which notebook--setup.sh installs today.
-JUPYTER_SERVER_PROXY_VERSION="${JUPYTER_SERVER_PROXY_VERSION:-4.6.0}"
+JUPYTER_SERVER_PROXY_VERSION="${JUPYTER_SERVER_PROXY_VERSION:-4.6.1}"
 
 DEST="${CB_WEB_PREVIEW_DIR:-/usr/local/share/booth-web-preview}"
 mkdir -p "$DEST"

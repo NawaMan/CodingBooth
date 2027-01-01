@@ -2,14 +2,14 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.1.0
+# cb-version: 1.2.0
 
 # rust-nb-kernel--setup.sh
 #
 # Installs the Evcxr Jupyter kernel for Rust.
 # Evcxr provides an interactive Rust REPL in Jupyter notebooks.
 #
-# evcxr_jupyter (EVCXR_VERSION, default 0.22.0) comes prebuilt (sha256-checked) from
+# evcxr_jupyter (EVCXR_VERSION, default 0.23.0) comes prebuilt (sha256-checked) from
 # https://github.com/NawaMan/CodingBoothPrebuilt/releases for x86_64 and arm64;
 # any other version, Ubuntu or CPU is compiled with `cargo install`.
 #
@@ -37,7 +37,7 @@ HOME=/root
 [ -f /root/.cargo/env ] && source /root/.cargo/env
 
 # ---------------- Defaults / Tunables ----------------
-EVCXR_VERSION="${EVCXR_VERSION:-0.22.0}"
+EVCXR_VERSION="${EVCXR_VERSION:-0.23.0}"
 EVCXR_DIR="/opt/evcxr/evcxr_jupyter-${EVCXR_VERSION}"
 JUPYTER_KERNEL_PREFIX="${JUPYTER_KERNEL_PREFIX:-/usr/local}"
 KERNEL_NAME="${KERNEL_NAME:-rust}"

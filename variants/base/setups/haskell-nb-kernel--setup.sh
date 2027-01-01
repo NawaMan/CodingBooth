@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.3.0
+# cb-version: 1.4.0
 
 # haskell-nb-kernel--setup.sh
 #
@@ -11,7 +11,7 @@
 #
 # Usage: haskell-nb-kernel--setup.sh [--ihaskell-version <ver>] [--ghc-version <ver>|current]
 #
-# The kernel embeds the GHC API, so it is built for one exact GHC. That is GHC 9.12.4 by
+# The kernel embeds the GHC API, so it is built for one exact GHC. That is GHC 9.12.5 by
 # default, not the booth's own GHC: IHaskell 0.13 on GHC 9.10.3 (ghcup's "recommended")
 # kills the kernel ("ARR_WORDS object entered") when the first cell to import Data.Map
 # also calls insertWith/fromListWith. When the booth's GHC is another version, ghcup
@@ -52,7 +52,7 @@ source "${SETUP_LIBS_DIR}/ghc-source.sh"
 
 # ---------------- Defaults / Tunables ----------------
 IHASKELL_VERSION="0.13.0.0"
-KERNEL_GHC_VERSION="9.12.4"
+KERNEL_GHC_VERSION="9.12.5"
 JUPYTER_KERNEL_PREFIX="${JUPYTER_KERNEL_PREFIX:-/usr/local}"
 KERNEL_NAME="${KERNEL_NAME:-haskell}"
 KERNEL_DISPLAY_NAME="${KERNEL_DISPLAY_NAME:-Haskell (IHaskell)}"

@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 0.1.0
+# cb-version: 0.2.0
 
 # lsp--marksman--setup.sh — Install marksman, the Markdown language server.
 set -Eeuo pipefail
@@ -15,7 +15,7 @@ Usage:
 
 Examples:
   $0                          # latest marksman
-  $0 --version 2026-02-08     # pin a release
+  $0 --version 2026-12-18     # pin a release
 
 Notes:
 - Installs the binary under /usr/local/lib/marksman, with a /usr/local/bin/marksman
@@ -27,7 +27,7 @@ USAGE
 
 [[ $EUID -eq 0 ]] || { echo "❌ Run as root (sudo)"; exit 1; }
 
-MARKSMAN_FALLBACK_VER="2026-02-08"
+MARKSMAN_FALLBACK_VER="2026-12-18"
 REQ_VER="latest"
 while [[ $# -gt 0 ]]; do
   case "$1" in

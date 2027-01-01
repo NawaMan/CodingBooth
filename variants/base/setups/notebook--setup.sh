@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.2.0
+# cb-version: 1.3.0
 
 
 # notebook--setup.sh
@@ -46,18 +46,18 @@ NOTEBOOK_DEFAULT_PORT="${1:-${NOTEBOOK_DEFAULT_PORT:-12222}}"
 # pip is also a trust-store floor: it verifies TLS with its own vendored certifi,
 # and 26.2.2 is the first to drop the compromised eMudhra roots (Oct 2026).
 # Never pin below it; python--setup.sh holds the same floor.
-PIP_PIN_VERSION="26.2.2"
+PIP_PIN_VERSION="26.3.1"
 SETUPTOOLS_PIN_VERSION="84.2.1"
 WHEEL_PIN_VERSION="0.48.0"
 IPYKERNEL_VERSION="7.4.0"
 JUPYTER_CORE_VERSION="5.9.1"
-JUPYTER_SERVER_VERSION="2.21.1"
-JUPYTERLAB_SERVER_VERSION="2.28.1"
+JUPYTER_SERVER_VERSION="2.21.3"
+JUPYTERLAB_SERVER_VERSION="2.29.0"
 # Stays on 4.x until booth-web-preview-notebook--setup.sh's own
-# JUPYTER_SERVER_PROXY_VERSION pin moves past 4.6.0, whose Launcher plugin is
+# JUPYTER_SERVER_PROXY_VERSION pin moves past 4.6.1, whose Launcher plugin is
 # 4-only: a new major must be a deliberate bump, not whatever happened to
 # resolve at build time -- the same reasoning that applies to every pin here.
-JUPYTERLAB_VERSION="4.6.4"
+JUPYTERLAB_VERSION="4.7.0"
 
 # ---- helper: install + verify Jupyter in venv ----
 ensure_jupyterlab_in_venv() {

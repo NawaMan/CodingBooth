@@ -2,7 +2,7 @@
 # Copyright 2025-2026 : Nawa Manusitthipol
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# cb-version: 1.3.1
+# cb-version: 1.4.0
 
 # go-nb-kernel--setup.sh
 #
@@ -32,7 +32,7 @@ Notes:
   on both CPUs (upstream publishes source only); a version not prebuilt (yet) is
   built with \`go install\` into the booth user's ~/go/bin
 - goimports, which GoNB runs on every cell, is pinned to golang.org/x/tools
-  v${GOIMPORTS_VER:-0.53.0} and comes prebuilt from CodingBoothPrebuilt too, else
+  v${GOIMPORTS_VER:-0.54.0} and comes prebuilt from CodingBoothPrebuilt too, else
   \`go install\`; either way it lands in the booth user's ~/go/bin
 USAGE
 }
@@ -40,7 +40,7 @@ USAGE
 GONB_DEFAULT_VER="0.11.5"
 # goimports is a golang.org/x/tools release. Pinned (it used to be @latest) so a prebuilt
 # asset exists for it and every booth gets the same one; bump it with the other pins.
-GOIMPORTS_VER="0.53.0"
+GOIMPORTS_VER="0.54.0"
 VERSION="$GONB_DEFAULT_VER"
 while [[ $# -gt 0 ]]; do
   case "$1" in

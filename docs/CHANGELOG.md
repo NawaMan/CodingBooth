@@ -4,6 +4,15 @@ This file contains a list of changes for each released version.
 
 ## Unreleased
 
+- **Catalog version pins refreshed for 0.88.0.** New defaults: sccache 0.23.0, Julia 1.13.6, and in
+  the notebook image JupyterLab 4.7.0 (jupyter-server 2.21.3, jupyterlab-server 2.29.0,
+  jupyter-server-proxy 4.6.1, pip 26.3.1), evcxr_jupyter 0.23.0, goimports 0.54.0 and the IHaskell
+  kernel's GHC 9.12.5 (all prebuilt). New fallbacks (used when `latest` cannot be resolved): Orca
+  1.4.329, ThinkRail 0.6.2, Floci 1.1.5, lazygit 0.69.0, Gleam 1.20.0, dblab 0.57.0, Appwrite CLI
+  29.0.2, glow 3.1.1, Croft 0.2.351, TTT 2.1.0, Marksman 2026-12-18, Clojure 1.12.8.1698,
+  goose-lang 2026.8 and wails3 3.2.0. For these two `latest` had moved past the newest prebuilt, so
+  an image build compiled them; both are prebuilt again.
+
 - **Wrapper `1.0.1`: `booth install` works in Git Bash folders under `/tmp`.** The wrapper checked
   whether it already was the project's `./booth` by comparing two path strings. In Git Bash one
   folder can have two names (`/tmp` is also `/c/Users/<you>/AppData/Local/Temp`), so the check
